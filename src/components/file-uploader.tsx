@@ -46,9 +46,17 @@ export function FileUploader({
 
       if (mode === "blob") {
         const { upload } = await import("@vercel/blob/client");
-        const blob = await upload(selected.name, selected, {
+        const safeName = selected.name
+          .split(/[\\/]/)
+          .pop()!
+          .replace(/[^a-zA-Z0-9._-]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        if (!safeName) throw new Error("That file name is not valid.");
+
+        const blob = await upload(`uploads/${safeName}`, selected, {
           access: blobAccess,
           handleUploadUrl: "/api/files/blob-upload",
+          contentType: selected.type || undefined,
         });
 
         const response = await fetch("/api/files/complete", {
