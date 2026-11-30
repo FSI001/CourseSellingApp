@@ -248,3 +248,479 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Custom YouTube player — YouTube's own UI is blocked; only these
+   controls are interactive. All names are prefixed to avoid collisions.
+   ------------------------------------------------------------------ */
+
+.ytc-player {
+  --ytc-panel: var(--color-surface);
+  --ytc-panel-hi: var(--color-surface-2);
+  --ytc-line: var(--color-line);
+  --ytc-text: var(--color-ink);
+  --ytc-muted: var(--color-muted);
+  --ytc-accent: var(--color-accent);
+  --ytc-accent-warm: var(--color-accent-soft);
+  --ytc-ease: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  position: relative;
+  width: 100%;
+  background: var(--ytc-panel);
+  border: 1px solid var(--ytc-line);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -40px rgb(0 0 0 / 0.9);
+}
+
+.ytc-player [hidden] {
+  display: none !important;
+}
+
+.ytc-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ytc-stage iframe,
+.ytc-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  transition: filter 320ms ease;
+}
+
+/* Transparent layer: clicks never reach the native YouTube UI. */
+.ytc-stage__catch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Masks YouTube's own pause/end screen; clicks pass through to the shield. */
+.ytc-stage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 78% 68% at 50% 50%,
+    rgb(6 6 9 / 0.06) 0%,
+    rgb(6 6 9 / 0.5) 62%,
+    rgb(6 6 9 / 0.94) 100%
+  );
+  transition: opacity 260ms ease;
+}
+
+.ytc-stage.is-paused .ytc-stage__veil,
+.ytc-stage.is-ended .ytc-stage__veil,
+.ytc-stage.is-buffering .ytc-stage__veil {
+  opacity: 1;
+}
+
+.ytc-stage.is-paused iframe,
+.ytc-stage.is-ended iframe {
+  filter: blur(12px) brightness(0.82) saturate(0.92);
+}
+
+.ytc-stage.is-buffering .ytc-stage__veil {
+  background: rgb(6 6 9 / 0.6);
+}
+
+.ytc-stage__veil-btn {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 8vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.34);
+  background: rgb(14 14 19 / 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.ytc-stage.is-paused .ytc-stage__veil-btn,
+.ytc-stage.is-ended .ytc-stage__veil-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ytc-stage.is-buffering .ytc-stage__veil-btn {
+  display: none;
+}
+
+.ytc-stage__veil-btn svg {
+  width: 38%;
+  height: 38%;
+  margin-left: 8%;
+  fill: #fff;
+}
+
+/* Opaque poster until the first user gesture. */
+.ytc-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ytc-poster__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  transform: scale(1.01);
+  transition: opacity 320ms ease, transform 700ms ease;
+}
+
+.ytc-poster:hover .ytc-poster__img,
+.ytc-poster:focus-visible .ytc-poster__img {
+  opacity: 0.96;
+  transform: scale(1.03);
+}
+
+.ytc-poster__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / 0.45) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.4));
+}
+
+.ytc-poster__play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(62px, 9vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(12 12 16 / 0.42);
+  border: 1px solid rgb(255 255 255 / 0.42);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.25, 1), background 220ms ease;
+}
+
+.ytc-poster__play svg {
+  width: 38%;
+  height: 38%;
+  margin-left: 8%;
+  fill: #fff;
+}
+
+.ytc-poster:hover .ytc-poster__play,
+.ytc-poster:focus-visible .ytc-poster__play {
+  transform: scale(1.08);
+  background: var(--ytc-accent);
+  border-color: rgb(255 255 255 / 0.65);
+}
+
+.ytc-poster:focus-visible {
+  outline: 2px solid var(--ytc-accent);
+  outline-offset: -4px;
+}
+
+.ytc-stage__spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ytc-stage__spinner::after {
+  content: "";
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid rgb(255 255 255 / 0.16);
+  border-top-color: #fff;
+  animation: ytc-spin 800ms linear infinite;
+}
+
+@keyframes ytc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ytc-stage__error {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: rgb(8 8 11 / 0.94);
+}
+
+.ytc-stage__error p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ytc-text);
+}
+
+/* Only our controls are interactive; the bar sits below the video. */
+.ytc-controls {
+  position: relative;
+  z-index: 5;
+  padding: 10px 16px 14px;
+  background: linear-gradient(180deg, var(--ytc-panel-hi), var(--ytc-panel) 70%);
+  border-top: 1px solid var(--ytc-line);
+}
+
+.ytc-scrub {
+  position: relative;
+  padding: 12px 0;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.ytc-scrub__rail {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.13);
+  transition: height var(--ytc-ease), box-shadow var(--ytc-ease);
+}
+
+.ytc-scrub:hover .ytc-scrub__rail,
+.ytc-scrub.is-scrubbing .ytc-scrub__rail,
+.ytc-scrub:focus-visible .ytc-scrub__rail {
+  height: 8px;
+}
+
+.ytc-scrub:focus-visible .ytc-scrub__rail {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ytc-accent) 45%, transparent);
+}
+
+.ytc-scrub__buffer,
+.ytc-scrub__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ytc-scrub__buffer {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.ytc-scrub__fill {
+  background: linear-gradient(90deg, var(--ytc-accent), var(--ytc-accent-warm));
+  transition: width 110ms linear;
+}
+
+.ytc-scrub.is-scrubbing .ytc-scrub__fill {
+  transition: none;
+}
+
+.ytc-scrub__thumb {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(50%, -50%) scale(0);
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--ytc-accent) 20%, transparent), 0 2px 6px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+.ytc-scrub:hover .ytc-scrub__thumb,
+.ytc-scrub.is-scrubbing .ytc-scrub__thumb,
+.ytc-scrub:focus-visible .ytc-scrub__thumb {
+  transform: translate(50%, -50%) scale(1);
+}
+
+.ytc-controls__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ytc-controls__spacer {
+  flex: 1 1 auto;
+}
+
+.ytc-ctl {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ytc-text);
+  cursor: pointer;
+  transition: background var(--ytc-ease), color var(--ytc-ease), transform 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ytc-ctl:hover {
+  background: rgb(255 255 255 / 0.09);
+  color: #fff;
+}
+
+.ytc-ctl:active {
+  transform: scale(0.94);
+}
+
+.ytc-ctl:focus-visible {
+  outline: 2px solid var(--ytc-accent);
+  outline-offset: 2px;
+}
+
+.ytc-icon {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.ytc-ctl--stroke .ytc-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ytc-icon--pause,
+.ytc-icon--fs-exit {
+  display: none;
+}
+
+[data-state="playing"] .ytc-icon--play,
+[data-state="ended"] .ytc-icon--pause {
+  display: none;
+}
+
+[data-state="playing"] .ytc-icon--pause,
+[data-state="active"] .ytc-icon--fs-exit {
+  display: block;
+}
+
+[data-state="active"] .ytc-icon--fs-enter {
+  display: none;
+}
+
+.ytc-time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-left: 4px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ytc-muted);
+  user-select: none;
+}
+
+.ytc-time__current {
+  color: var(--ytc-text);
+  font-weight: 600;
+}
+
+.ytc-time__sep {
+  opacity: 0.55;
+}
+
+/* Fullscreen the card, not the iframe, so the bar stays usable. */
+.ytc-player:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.ytc-player:fullscreen .ytc-stage {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.ytc-player:fullscreen .ytc-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(44px, 8vh, 76px) clamp(16px, 3vw, 40px) clamp(14px, 2.6vh, 30px);
+  background: linear-gradient(180deg, rgb(5 5 8 / 0) 0%, rgb(5 5 8 / 0.62) 38%, rgb(5 5 8 / 0.94) 100%);
+  border-top: 0;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.ytc-player:fullscreen.is-idle {
+  cursor: none;
+}
+
+.ytc-player:fullscreen.is-idle .ytc-controls {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .ytc-controls {
+    padding: 8px 10px 10px;
+  }
+
+  .ytc-ctl {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ytc-time {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytc-player *,
+  .ytc-player *::before,
+  .ytc-player *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
