@@ -102,9 +102,9 @@ export function CourseForm({ course, uploadMode, blobAccess }: Props) {
 
         <div>
           <label htmlFor="level" className="label">
-            Level
+            Category
           </label>
-          <select id="level" name="level" className="select" defaultValue={course?.level ?? "beginner"}>
+          <select id="level" name="level" className="select" defaultValue={course?.level ?? "ssc"}>
             {LEVELS.map((level) => (
               <option key={level} value={level}>
                 {levelLabel(level)}

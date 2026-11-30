@@ -5,6 +5,8 @@ import { Search } from "@/components/icons";
 import { getPublishedCourses } from "@/lib/data";
 import { LEVELS, levelLabel } from "@/lib/format";
 
+/** The URL keeps `level` as the filter key so existing links continue to work. */
+
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -75,7 +77,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
             href={levelHref("")}
             className={level === "" ? "chip chip-accent" : "chip hover:text-ink"}
           >
-            All levels
+            All categories
           </Link>
           {LEVELS.map((value) => (
             <Link
@@ -94,7 +96,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
           <p className="text-sm text-muted">
             {courses.length === 0
               ? "No courses are published yet. Check back soon."
-              : "Nothing matches that search. Try a different word or level."}
+              : "Nothing matches that search. Try a different word or category."}
           </p>
           {courses.length > 0 ? (
             <Link href="/courses" className="btn btn-outline btn-sm mt-5">

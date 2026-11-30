@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS courses (
   highlights jsonb NOT NULL DEFAULT '[]'::jsonb,
   cover_file_id uuid REFERENCES files(id) ON DELETE SET NULL,
   price_cents integer NOT NULL DEFAULT 0,
-  level text NOT NULL DEFAULT 'beginner',
+  level text NOT NULL DEFAULT 'ssc',
   duration_minutes integer NOT NULL DEFAULT 0,
   published boolean NOT NULL DEFAULT false,
   featured boolean NOT NULL DEFAULT false,

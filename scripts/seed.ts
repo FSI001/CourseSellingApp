@@ -15,7 +15,7 @@ type SeedCourse = {
   subtitle: string;
   description: string;
   highlights: string[];
-  level: "beginner" | "intermediate" | "advanced";
+  level: "ssc" | "hsc" | "other";
   priceCents: number;
   featured: boolean;
   position: number;
@@ -40,7 +40,7 @@ const seedCourses: SeedCourse[] = [
       "Documentation that stays up to date",
       "Migration path for an existing product",
     ],
-    level: "intermediate",
+    level: "hsc",
     priceCents: 490000,
     featured: true,
     position: 1,
@@ -85,7 +85,7 @@ const seedCourses: SeedCourse[] = [
       "Debug instead of guessing",
       "Build and deploy a small app",
     ],
-    level: "beginner",
+    level: "ssc",
     priceCents: 290000,
     featured: true,
     position: 2,
@@ -129,7 +129,7 @@ const seedCourses: SeedCourse[] = [
       "Onboarding that reduces support email",
       "A deploy process with rollbacks",
     ],
-    level: "advanced",
+    level: "other",
     priceCents: 690000,
     featured: true,
     position: 3,

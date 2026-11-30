@@ -87,11 +87,12 @@ export function parseYouTubeId(input: string): string | null {
   return null;
 }
 
-export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
+/** Course categories. Stored in courses.level for compatibility with existing data. */
+export const LEVELS = ["ssc", "hsc", "other"] as const;
 export type Level = (typeof LEVELS)[number];
 
 export function levelLabel(level: string) {
-  if (level === "advanced") return "Advanced";
-  if (level === "intermediate") return "Intermediate";
-  return "Beginner";
+  if (level === "hsc") return "HSC";
+  if (level === "other") return "Other";
+  return "SSC";
 }

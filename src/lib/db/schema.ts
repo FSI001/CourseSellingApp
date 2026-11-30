@@ -47,7 +47,7 @@ export const courses = pgTable(
     highlights: jsonb("highlights").$type<string[]>().notNull().default([]),
     coverFileId: uuid("cover_file_id").references(() => files.id, { onDelete: "set null" }),
     priceCents: integer("price_cents").notNull().default(0),
-    level: text("level").notNull().default("beginner"),
+    level: text("level").notNull().default("ssc"),
     durationMinutes: integer("duration_minutes").notNull().default(0),
     published: boolean("published").notNull().default(false),
     featured: boolean("featured").notNull().default(false),

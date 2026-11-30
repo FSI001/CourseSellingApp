@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { courses } from "@/lib/db/schema";
-import { slugify } from "@/lib/format";
+import { LEVELS, slugify } from "@/lib/format";
 
 function field(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -52,9 +52,7 @@ export async function saveCourse(formData: FormData) {
   const price = Math.max(0, Math.round(Number(field(formData, "price") || "0") * 100));
   const duration = Math.max(0, Math.round(Number(field(formData, "duration") || "0")));
   const levelValue = field(formData, "level");
-  const level = ["beginner", "intermediate", "advanced"].includes(levelValue)
-    ? levelValue
-    : "beginner";
+  const level = LEVELS.find((value) => value === levelValue) ?? "ssc";
 
   const highlights = field(formData, "highlights")
     .split("\n")
