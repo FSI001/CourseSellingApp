@@ -1,6 +1,7 @@
 import { Download, FileText, Plus } from "@/components/icons";
 import { ConfirmSubmit } from "@/components/confirm-submit";
 import { FileUploader } from "@/components/file-uploader";
+import { SubmitButton } from "@/components/submit-button";
 import { addResource, deleteResource } from "@/lib/actions/admin-curriculum";
 import { formatBytes } from "@/lib/format";
 
@@ -92,9 +93,9 @@ export function ResourcesPanel({ courseId, resources, uploadMode, blobAccess }: 
             hint="PDF, image, Word, PowerPoint, Excel, text, ZIP or MP4 · up to 200 MB"
           />
 
-          <button type="submit" className="btn btn-primary btn-sm">
+          <SubmitButton className="btn btn-primary btn-sm" pendingLabel="Adding file…">
             Add file
-          </button>
+          </SubmitButton>
         </form>
       </details>
     </section>

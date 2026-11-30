@@ -1,4 +1,5 @@
 import { FileUploader } from "@/components/file-uploader";
+import { SubmitButton } from "@/components/submit-button";
 import { saveCourse } from "@/lib/actions/admin-courses";
 import { LEVELS, levelLabel } from "@/lib/format";
 import type { Course, FileRow } from "@/lib/db/schema";
@@ -173,9 +174,12 @@ export function CourseForm({ course, uploadMode, blobAccess }: Props) {
           Featured on the home page
         </label>
 
-        <button type="submit" className="btn btn-primary ml-auto">
+        <SubmitButton
+          className="btn btn-primary ml-auto"
+          pendingLabel={course ? "Saving changes…" : "Creating course…"}
+        >
           {course ? "Save changes" : "Create course"}
-        </button>
+        </SubmitButton>
       </div>
     </form>
   );

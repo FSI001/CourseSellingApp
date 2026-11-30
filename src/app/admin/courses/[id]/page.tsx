@@ -12,6 +12,7 @@ import {
 } from "@/components/icons";
 import { AdminFlash } from "@/components/admin/flash";
 import { ConfirmSubmit } from "@/components/confirm-submit";
+import { SubmitButton } from "@/components/submit-button";
 import { CourseForm } from "@/components/admin/course-form";
 import { CurriculumBuilder } from "@/components/admin/curriculum";
 import { ResourcesPanel } from "@/components/admin/resources";
@@ -95,9 +96,9 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
           </Link>
           <form action={togglePublished}>
             <input type="hidden" name="id" value={course.id} />
-            <button type="submit" className="btn btn-outline btn-sm">
+            <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Updating…">
               {course.published ? "Unpublish" : "Publish"}
-            </button>
+            </SubmitButton>
           </form>
         </div>
       </div>
@@ -135,10 +136,10 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
           </div>
           <form action={recalculateDuration}>
             <input type="hidden" name="courseId" value={course.id} />
-            <button type="submit" className="btn btn-ghost btn-sm">
+            <SubmitButton className="btn btn-ghost btn-sm" pendingLabel="Recalculating…">
               <RefreshCw width={14} height={14} />
               Recalculate runtime
-            </button>
+            </SubmitButton>
           </form>
         </div>
 

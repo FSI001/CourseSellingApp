@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { logoutAction } from "@/lib/actions/auth";
 import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
@@ -52,9 +53,9 @@ export default async function LearnLayout({ children }: { children: React.ReactN
               {user.email}
             </span>
             <form action={logoutAction}>
-              <button type="submit" className="btn btn-outline btn-sm">
+              <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Signing out…">
                 Sign out
-              </button>
+              </SubmitButton>
             </form>
           </div>
         </div>

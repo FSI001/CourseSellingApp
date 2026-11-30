@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Lock } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { getSession } from "@/lib/auth";
 import { loginAction } from "@/lib/actions/auth";
 
@@ -80,10 +81,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 autoComplete="current-password"
               />
             </div>
-            <button type="submit" className="btn btn-primary w-full">
+            <SubmitButton className="btn btn-primary w-full" pendingLabel="Signing in…">
               Sign in
               <ArrowRight width={16} height={16} />
-            </button>
+            </SubmitButton>
           </form>
 
           <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-faint">

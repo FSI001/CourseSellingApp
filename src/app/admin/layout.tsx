@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink, LogOut } from "@/components/icons";
 import { AdminNav } from "@/components/admin-nav";
+import { SubmitButton } from "@/components/submit-button";
 import { requireAdmin } from "@/lib/auth";
 import { getAdminOverview, getSettings } from "@/lib/data";
 import { logoutAction } from "@/lib/actions/auth";
@@ -39,10 +40,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               View site
             </Link>
             <form action={logoutAction}>
-              <button type="submit" className="btn btn-ghost btn-sm w-full justify-start">
+              <SubmitButton
+                className="btn btn-ghost btn-sm w-full justify-start"
+                pendingLabel="Signing out…"
+              >
                 <LogOut width={15} height={15} />
                 Sign out
-              </button>
+              </SubmitButton>
             </form>
           </div>
         </div>
@@ -57,9 +61,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               View site
             </Link>
             <form action={logoutAction}>
-              <button type="submit" className="btn btn-outline btn-sm">
+              <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Signing out…">
                 Sign out
-              </button>
+              </SubmitButton>
             </form>
           </div>
         </header>
@@ -71,9 +75,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             View site
           </Link>
           <form action={logoutAction} className="flex-1">
-            <button type="submit" className="btn btn-outline btn-sm w-full">
+            <SubmitButton className="btn btn-outline btn-sm w-full" pendingLabel="Signing out…">
               Sign out
-            </button>
+            </SubmitButton>
           </form>
         </div>
       </div>

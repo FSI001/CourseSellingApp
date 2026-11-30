@@ -13,6 +13,7 @@ import {
   Play,
 } from "@/components/icons";
 import { Paragraphs } from "@/components/paragraphs";
+import { SubmitButton } from "@/components/submit-button";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { toggleLessonComplete } from "@/lib/actions/learn";
 import { requireUser } from "@/lib/auth";
@@ -254,11 +255,11 @@ export default async function LessonPage({ params }: PageProps) {
                 name="lessonUrl"
                 value={`/learn/${course.slug}/${lesson.id}`}
               />
-              <button
-                type="submit"
+              <SubmitButton
                 className={`btn btn-sm ${
                   completed.has(lesson.id) ? "btn-outline" : "btn-primary"
                 }`}
+                pendingLabel={completed.has(lesson.id) ? "Undoing…" : "Marking complete…"}
               >
                 {completed.has(lesson.id) ? (
                   <>
@@ -271,7 +272,7 @@ export default async function LessonPage({ params }: PageProps) {
                     Mark complete
                   </>
                 )}
-              </button>
+              </SubmitButton>
             </form>
           </div>
 

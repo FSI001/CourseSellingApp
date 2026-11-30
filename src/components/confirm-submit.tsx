@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { SubmitButton } from "@/components/submit-button";
 
 export function ConfirmSubmit({
   message,
@@ -12,9 +13,10 @@ export function ConfirmSubmit({
   children: ReactNode;
 }) {
   return (
-    <button
+    <SubmitButton
       type="submit"
       className={className}
+      pendingLabel="Deleting…"
       onClick={(event) => {
         if (!window.confirm(message)) {
           event.preventDefault();
@@ -22,6 +24,6 @@ export function ConfirmSubmit({
       }}
     >
       {children}
-    </button>
+    </SubmitButton>
   );
 }

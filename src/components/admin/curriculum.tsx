@@ -10,6 +10,7 @@ import {
 } from "@/components/icons";
 import { ConfirmSubmit } from "@/components/confirm-submit";
 import { FileUploader } from "@/components/file-uploader";
+import { SubmitButton } from "@/components/submit-button";
 import {
   addLesson,
   addSection,
@@ -51,17 +52,17 @@ function MoveButton({
       {sectionId ? <input type="hidden" name="sectionId" value={sectionId} /> : null}
       <input type="hidden" name={idName} value={id} />
       <input type="hidden" name="direction" value={direction} />
-      <button
-        type="submit"
+      <SubmitButton
         className="btn btn-ghost btn-sm px-1.5"
         aria-label={direction === "up" ? "Move up" : "Move down"}
+        pendingLabel={direction === "up" ? "Moving up…" : "Moving down…"}
       >
         {direction === "up" ? (
           <ArrowUp width={14} height={14} />
         ) : (
           <ArrowDown width={14} height={14} />
         )}
-      </button>
+      </SubmitButton>
     </form>
   );
 }
@@ -121,9 +122,9 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                   className="input h-8 min-w-0 flex-1 py-1 text-xs"
                   aria-label="Section title"
                 />
-                <button type="submit" className="btn btn-outline btn-sm">
+                <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Renaming…">
                   Rename
-                </button>
+                </SubmitButton>
               </form>
               <form action={deleteSection}>
                 <input type="hidden" name="courseId" value={courseId} />
@@ -241,9 +242,9 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                             Free preview lesson
                           </label>
 
-                          <button type="submit" className="btn btn-primary btn-sm">
+                          <SubmitButton className="btn btn-primary btn-sm" pendingLabel="Saving lesson…">
                             Save lesson
-                          </button>
+                          </SubmitButton>
                         </form>
 
                         <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
@@ -341,9 +342,9 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                     Free preview lesson
                   </label>
 
-                  <button type="submit" className="btn btn-primary btn-sm">
+                  <SubmitButton className="btn btn-primary btn-sm" pendingLabel="Adding lesson…">
                     Add lesson
-                  </button>
+                  </SubmitButton>
                 </form>
               </details>
             </div>
@@ -359,10 +360,10 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
           placeholder="New section title, e.g. Foundations"
           required
         />
-        <button type="submit" className="btn btn-outline">
+        <SubmitButton className="btn btn-outline" pendingLabel="Adding section…">
           <Plus width={15} height={15} />
           Add section
-        </button>
+        </SubmitButton>
       </form>
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-faint">

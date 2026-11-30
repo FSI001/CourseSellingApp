@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, FileText, Plus } from "@/components/icons";
 import { ConfirmSubmit } from "@/components/confirm-submit";
+import { SubmitButton } from "@/components/submit-button";
 import { deleteCourse, togglePublished } from "@/lib/actions/admin-courses";
 import { getAllCourses } from "@/lib/data";
 import { formatPrice, levelLabel } from "@/lib/format";
@@ -93,9 +94,9 @@ export default async function AdminCoursesPage() {
                       </Link>
                       <form action={togglePublished}>
                         <input type="hidden" name="id" value={course.id} />
-                        <button type="submit" className="btn btn-ghost btn-sm">
+                        <SubmitButton className="btn btn-ghost btn-sm" pendingLabel="Updating…">
                           {course.published ? "Unpublish" : "Publish"}
-                        </button>
+                        </SubmitButton>
                       </form>
                       <form action={deleteCourse}>
                         <input type="hidden" name="id" value={course.id} />

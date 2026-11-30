@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Mail, MessageSquare } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { getPublishedCourses, getSettings } from "@/lib/data";
 import { submitContact } from "@/lib/actions/contact";
 
@@ -125,10 +126,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <button type="submit" className="btn btn-primary">
+              <SubmitButton className="btn btn-primary" pendingLabel="Sending message…">
                 Send message
                 <ArrowRight width={16} height={16} />
-              </button>
+              </SubmitButton>
               <p className="text-xs text-faint">
                 Your details are only used to reply to you.
               </p>

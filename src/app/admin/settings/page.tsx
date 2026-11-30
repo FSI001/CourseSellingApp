@@ -1,4 +1,5 @@
 import { AdminFlash } from "@/components/admin/flash";
+import { SubmitButton } from "@/components/submit-button";
 import { changePassword, saveSettings } from "@/lib/actions/admin-settings";
 import { getSession } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
@@ -191,9 +192,9 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
         </section>
 
         <div className="flex justify-end">
-          <button type="submit" className="btn btn-primary">
+          <SubmitButton className="btn btn-primary" pendingLabel="Saving settings…">
             Save settings
-          </button>
+          </SubmitButton>
         </div>
       </form>
 
@@ -246,9 +247,9 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
                 autoComplete="new-password"
               />
             </div>
-            <button type="submit" className="btn btn-outline">
+            <SubmitButton className="btn btn-outline" pendingLabel="Changing password…">
               Change password
-            </button>
+            </SubmitButton>
           </form>
         </section>
 

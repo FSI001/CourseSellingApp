@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { MobileNav } from "@/components/mobile-nav";
+import { SubmitButton } from "@/components/submit-button";
 import { logoutAction } from "@/lib/actions/auth";
 
 function HeaderLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -46,9 +47,9 @@ export async function SiteHeader() {
                 {user.role === "admin" ? "Admin" : "My courses"}
               </Link>
               <form action={logoutAction}>
-                <button type="submit" className="btn btn-outline btn-sm">
+                <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Signing out…">
                   Sign out
-                </button>
+                </SubmitButton>
               </form>
             </>
           ) : (

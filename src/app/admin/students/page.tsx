@@ -1,6 +1,7 @@
 import { GraduationCap, Plus, Users, X } from "@/components/icons";
 import { AdminFlash } from "@/components/admin/flash";
 import { ConfirmSubmit } from "@/components/confirm-submit";
+import { SubmitButton } from "@/components/submit-button";
 import {
   createAdmin,
   createStudent,
@@ -131,9 +132,9 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                           placeholder="New password"
                           autoComplete="new-password"
                         />
-                        <button type="submit" className="btn btn-outline btn-sm">
+                        <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Saving…">
                           Save
-                        </button>
+                        </SubmitButton>
                       </form>
                     </details>
 
@@ -167,13 +168,13 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                         {enrollment.courseTitle}
                         <form action={removeEnrollment}>
                           <input type="hidden" name="enrollmentId" value={enrollment.id} />
-                          <button
-                            type="submit"
+                          <SubmitButton
                             className="rounded-full p-1 text-faint transition-colors hover:text-red-300"
                             aria-label={`Remove ${enrollment.courseTitle}`}
+                            pendingLabel="Removing…"
                           >
                             <X width={12} height={12} />
-                          </button>
+                          </SubmitButton>
                         </form>
                       </span>
                     ))}
@@ -191,9 +192,9 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                           </option>
                         ))}
                       </select>
-                      <button type="submit" className="btn btn-outline btn-sm">
+                      <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Enrolling…">
                         Enroll
-                      </button>
+                      </SubmitButton>
                     </form>
                   ) : null}
                 </div>
@@ -266,9 +267,9 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                   ))}
                 </select>
               </div>
-              <button type="submit" className="btn btn-primary w-full">
+              <SubmitButton className="btn btn-primary w-full" pendingLabel="Creating student…">
                 Create student
-              </button>
+              </SubmitButton>
             </form>
           </div>
 
@@ -332,9 +333,9 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                     autoComplete="new-password"
                   />
                 </div>
-                <button type="submit" className="btn btn-outline w-full">
+                <SubmitButton className="btn btn-outline w-full" pendingLabel="Creating admin…">
                   Create admin
-                </button>
+                </SubmitButton>
               </form>
             </details>
           </div>

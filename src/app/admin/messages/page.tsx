@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, Mail, MessageSquare, X } from "@/components/icons";
 import { AdminFlash } from "@/components/admin/flash";
 import { ConfirmSubmit } from "@/components/confirm-submit";
+import { SubmitButton } from "@/components/submit-button";
 import { deleteMessage, markAllRead, toggleMessageRead } from "@/lib/actions/admin-messages";
 import { getAllMessages } from "@/lib/data";
 import { formatDateTime } from "@/lib/format";
@@ -36,10 +37,10 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
 
         {unread > 0 ? (
           <form action={markAllRead}>
-            <button type="submit" className="btn btn-outline btn-sm">
+            <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Marking read…">
               <Check width={14} height={14} />
               Mark all read
-            </button>
+            </SubmitButton>
           </form>
         ) : null}
       </div>
@@ -105,9 +106,9 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
 
                 <form action={toggleMessageRead}>
                   <input type="hidden" name="id" value={message.id} />
-                  <button type="submit" className="btn btn-ghost btn-sm">
+                  <SubmitButton className="btn btn-ghost btn-sm" pendingLabel="Updating…">
                     {message.isRead ? "Mark unread" : "Mark read"}
-                  </button>
+                  </SubmitButton>
                 </form>
 
                 <form action={deleteMessage} className="ml-auto">
