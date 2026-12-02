@@ -56,7 +56,12 @@ export async function addSection(formData: FormData) {
 
   const db = getDb();
   const position = await nextSectionPosition(courseId);
-  await db.insert(sections).values({ courseId, title, position });
+  await db.insert(sections).values({
+    courseId,
+    title,
+    titleBn: field(formData, "title_bn"),
+    position,
+  });
   redirect(courseUrl(courseId));
 }
 
@@ -68,7 +73,10 @@ export async function renameSection(formData: FormData) {
   if (!courseId || !sectionId || !title) redirect(courseUrl(courseId));
 
   const db = getDb();
-  await db.update(sections).set({ title }).where(eq(sections.id, sectionId));
+  await db
+    .update(sections)
+    .set({ title, titleBn: field(formData, "title_bn") })
+    .where(eq(sections.id, sectionId));
   redirect(courseUrl(courseId));
 }
 
@@ -130,7 +138,9 @@ export async function addLesson(formData: FormData) {
   await db.insert(lessons).values({
     sectionId,
     title,
+    titleBn: field(formData, "title_bn"),
     description: field(formData, "description"),
+    descriptionBn: field(formData, "description_bn"),
     youtubeId,
     fileId: field(formData, "fileId") || null,
     isFree: formData.get("isFree") === "on",
@@ -159,7 +169,9 @@ export async function updateLesson(formData: FormData) {
     .update(lessons)
     .set({
       title,
+      titleBn: field(formData, "title_bn"),
       description: field(formData, "description"),
+      descriptionBn: field(formData, "description_bn"),
       youtubeId,
       fileId: field(formData, "fileId") || null,
       isFree: formData.get("isFree") === "on",

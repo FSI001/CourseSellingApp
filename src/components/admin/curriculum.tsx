@@ -113,7 +113,7 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
             </div>
 
             <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2">
-              <form action={renameSection} className="flex min-w-0 flex-1 gap-2">
+              <form action={renameSection} className="flex min-w-0 flex-1 flex-wrap gap-2">
                 <input type="hidden" name="courseId" value={courseId} />
                 <input type="hidden" name="sectionId" value={section.id} />
                 <input
@@ -121,6 +121,14 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                   defaultValue={section.title}
                   className="input h-8 min-w-0 flex-1 py-1 text-xs"
                   aria-label="Section title"
+                />
+                <input
+                  name="title_bn"
+                  defaultValue={section.titleBn}
+                  className="input h-8 min-w-0 flex-1 py-1 text-xs"
+                  aria-label="Section title in Bangla"
+                  placeholder="বাংলা শিরোনাম (ঐচ্ছিক)"
+                  lang="bn"
                 />
                 <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Renaming…">
                   Rename
@@ -182,6 +190,17 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                               <input name="title" className="input" defaultValue={lesson.title} required />
                             </div>
 
+                            <div className="sm:col-span-2">
+                              <label className="label">Lesson title (Bangla, optional)</label>
+                              <input
+                                name="title_bn"
+                                lang="bn"
+                                className="input"
+                                defaultValue={lesson.titleBn}
+                                placeholder="বাংলা শিরোনাম"
+                              />
+                            </div>
+
                             <div>
                               <label className="label">YouTube video</label>
                               <input
@@ -209,6 +228,17 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                                 name="description"
                                 className="textarea min-h-20"
                                 defaultValue={lesson.description}
+                              />
+                            </div>
+
+                            <div className="sm:col-span-2">
+                              <label className="label">Lesson notes (Bangla, optional)</label>
+                              <textarea
+                                name="description_bn"
+                                lang="bn"
+                                className="textarea min-h-20"
+                                defaultValue={lesson.descriptionBn}
+                                placeholder="বাংলা নোট লিখুন। খালি রাখলে ইংরেজি নোট দেখানো হবে।"
                               />
                             </div>
 
@@ -304,6 +334,16 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                       />
                     </div>
 
+                    <div className="sm:col-span-2">
+                      <label className="label">Lesson title (Bangla, optional)</label>
+                      <input
+                        name="title_bn"
+                        lang="bn"
+                        className="input"
+                        placeholder="বাংলা শিরোনাম"
+                      />
+                    </div>
+
                     <div>
                       <label className="label">YouTube video</label>
                       <input
@@ -321,6 +361,16 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
                     <div className="sm:col-span-2">
                       <label className="label">Lesson notes</label>
                       <textarea name="description" className="textarea min-h-20" />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="label">Lesson notes (Bangla, optional)</label>
+                      <textarea
+                        name="description_bn"
+                        lang="bn"
+                        className="textarea min-h-20"
+                        placeholder="বাংলা নোট লিখুন। খালি রাখলে ইংরেজি নোট দেখানো হবে।"
+                      />
                     </div>
 
                     <div className="sm:col-span-2">
@@ -359,6 +409,12 @@ export function CurriculumBuilder({ courseId, sections, files, uploadMode, blobA
           className="input min-w-0 flex-1"
           placeholder="New section title, e.g. Foundations"
           required
+        />
+        <input
+          name="title_bn"
+          lang="bn"
+          className="input min-w-0 flex-1"
+          placeholder="বাংলা শিরোনাম (ঐচ্ছিক)"
         />
         <SubmitButton className="btn btn-outline" pendingLabel="Adding section…">
           <Plus width={15} height={15} />

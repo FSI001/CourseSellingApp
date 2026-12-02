@@ -1,8 +1,15 @@
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getSettings } from "@/lib/data";
+import { localized } from "@/i18n/content";
 
 export async function SiteFooter() {
-  const settings = await getSettings();
+  const [settings, footer, t, locale] = await Promise.all([
+    getSettings(),
+    getTranslations("footer"),
+    getTranslations("common"),
+    getLocale(),
+  ]);
   const year = new Date().getFullYear();
 
   const socials = [
@@ -22,37 +29,45 @@ export async function SiteFooter() {
             </span>
             <span className="text-[15px] font-semibold tracking-tight">{settings.siteName}</span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{settings.tagline}</p>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-faint">{settings.footerNote}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            {localized(locale, settings.tagline, settings.taglineBn)}
+          </p>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-faint">
+            {localized(locale, settings.footerNote, settings.footerNoteBn)}
+          </p>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">Learn</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">
+            {footer("learn")}
+          </p>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <Link href="/courses" className="text-muted transition-colors hover:text-ink">
-                All courses
+                {t("allCourses")}
               </Link>
             </li>
             <li>
               <Link href="/login" className="text-muted transition-colors hover:text-ink">
-                Sign in
+                {t("signIn")}
               </Link>
             </li>
             <li>
               <Link href="/about" className="text-muted transition-colors hover:text-ink">
-                About
+                {t("about")}
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">Talk to me</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">
+            {footer("talk")}
+          </p>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <Link href="/contact" className="text-muted transition-colors hover:text-ink">
-                Contact
+                {t("contact")}
               </Link>
             </li>
             <li>
@@ -81,10 +96,8 @@ export async function SiteFooter() {
 
       <div className="border-t border-line">
         <div className="page flex flex-col gap-2 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {settings.siteName}. All rights reserved.
-          </p>
-          <p>Courses are for personal use. Please don&apos;t share course material.</p>
+          <p>{footer("rights", { year, siteName: settings.siteName })}</p>
+          <p>{footer("personal")}</p>
         </div>
       </div>
     </footer>

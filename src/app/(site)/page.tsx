@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   ArrowRight,
   BookOpen,
@@ -11,33 +12,33 @@ import {
 } from "@/components/icons";
 import { CourseCard } from "@/components/course-card";
 import { getFeaturedCourses, getSettings, getStats } from "@/lib/data";
+import { formatNumber } from "@/lib/format";
+import { localized } from "@/i18n/content";
 
 export const dynamic = "force-dynamic";
 
-const steps = [
-  {
-    icon: BookOpen,
-    title: "Pick a course",
-    body: "Every course page lists the full curriculum, the free preview lessons and every file you get.",
-  },
-  {
-    icon: Mail,
-    title: "Send a message",
-    body: "Hit purchase and tell me which course you want. I reply with the details and how to pay.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Start learning",
-    body: "You get your own account, every video, every download, and lifetime access to updates.",
-  },
-];
-
 export default async function HomePage() {
-  const [settings, featured, stats] = await Promise.all([
+  const [settings, featured, stats, t, tc, locale] = await Promise.all([
     getSettings(),
     getFeaturedCourses(3),
     getStats(),
+    getTranslations("home"),
+    getTranslations("common"),
+    getLocale(),
   ]);
+
+  const steps = [
+    { icon: BookOpen, title: t("steps.0.title"), body: t("steps.0.body") },
+    { icon: Mail, title: t("steps.1.title"), body: t("steps.1.body") },
+    { icon: GraduationCap, title: t("steps.2.title"), body: t("steps.2.body") },
+  ];
+
+  const benefits = [
+    { icon: Layers, text: t("benefits.0") },
+    { icon: CheckCircle, text: t("benefits.1") },
+    { icon: BookOpen, text: t("benefits.2") },
+    { icon: Lock, text: t("benefits.3") },
+  ];
 
   return (
     <>
@@ -48,42 +49,48 @@ export default async function HomePage() {
         />
         <div className="page relative py-20 sm:py-28">
           <div className="max-w-3xl">
-            <span className="eyebrow">{settings.tagline}</span>
+            <span className="eyebrow">{localized(locale, settings.tagline, settings.taglineBn)}</span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-6xl">
-              {settings.heroTitle}
+              {localized(locale, settings.heroTitle, settings.heroTitleBn)}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {settings.heroSubtitle}
+              {localized(locale, settings.heroSubtitle, settings.heroSubtitleBn)}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/courses" className="btn btn-primary btn-lg">
-                Browse courses
+                {tc("browseCourses")}
                 <ArrowRight width={17} height={17} />
               </Link>
               <Link href="/contact" className="btn btn-outline btn-lg">
-                Ask a question
+                {t("ctaAsk")}
               </Link>
             </div>
 
             <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-sm">
               <div>
-                <dt className="text-faint">Courses</dt>
-                <dd className="mt-0.5 text-lg font-semibold text-ink">{stats.courses}</dd>
+                <dt className="text-faint">{t("statsCourses")}</dt>
+                <dd className="mt-0.5 text-lg font-semibold text-ink">
+                  {formatNumber(stats.courses, locale)}
+                </dd>
               </div>
               <div>
-                <dt className="text-faint">Lessons</dt>
-                <dd className="mt-0.5 text-lg font-semibold text-ink">{stats.lessons}</dd>
+                <dt className="text-faint">{t("statsLessons")}</dt>
+                <dd className="mt-0.5 text-lg font-semibold text-ink">
+                  {formatNumber(stats.lessons, locale)}
+                </dd>
               </div>
               {stats.enrollments > 0 ? (
                 <div>
-                  <dt className="text-faint">Students learning</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-ink">{stats.enrollments}</dd>
+                  <dt className="text-faint">{t("statsStudents")}</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-ink">
+                    {formatNumber(stats.enrollments, locale)}
+                  </dd>
                 </div>
               ) : null}
               <div>
-                <dt className="text-faint">Access</dt>
-                <dd className="mt-0.5 text-lg font-semibold text-ink">Lifetime</dd>
+                <dt className="text-faint">{t("statsAccess")}</dt>
+                <dd className="mt-0.5 text-lg font-semibold text-ink">{t("statsLifetime")}</dd>
               </div>
             </dl>
           </div>
@@ -93,13 +100,13 @@ export default async function HomePage() {
       <section className="page py-16 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="eyebrow">Start here</span>
+            <span className="eyebrow">{t("startHere")}</span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Courses built around real work
+              {t("featuredTitle")}
             </h2>
           </div>
           <Link href="/courses" className="btn btn-ghost btn-sm">
-            All courses
+            {tc("allCourses")}
             <ArrowRight width={15} height={15} />
           </Link>
         </div>
@@ -107,11 +114,9 @@ export default async function HomePage() {
         {featured.length === 0 ? (
           <div className="mt-8 card p-10 text-center">
             <Sparkles className="mx-auto text-accent" width={26} height={26} />
-            <p className="mt-4 text-sm text-muted">
-              No courses are published yet. Sign in to the admin panel to add the first one.
-            </p>
+            <p className="mt-4 text-sm text-muted">{t("empty")}</p>
             <Link href="/admin" className="btn btn-outline btn-sm mt-5">
-              Open admin
+              {t("openAdmin")}
             </Link>
           </div>
         ) : (
@@ -126,13 +131,11 @@ export default async function HomePage() {
       <section className="border-y border-line bg-surface/40">
         <div className="page py-16 sm:py-20">
           <div className="max-w-2xl">
-            <span className="eyebrow">How it works</span>
+            <span className="eyebrow">{t("howTitle")}</span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Three steps, no checkout maze
+              {t("howHeading")}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Payments are handled personally for now, so you talk to a person, not a payment widget.
-            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{t("howBody")}</p>
           </div>
 
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
@@ -155,22 +158,14 @@ export default async function HomePage() {
       <section className="page py-16 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
-            <span className="eyebrow">What you get</span>
+            <span className="eyebrow">{t("getTitle")}</span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Everything stays yours
+              {t("getHeading")}
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
-              No subscriptions, no expiring links. Watch the lessons whenever you like and keep the
-              files that come with them.
-            </p>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">{t("getBody")}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
-            {[
-              { icon: Layers, text: "Structured lessons, in order" },
-              { icon: CheckCircle, text: "Progress you can track" },
-              { icon: BookOpen, text: "PDFs, slides and templates" },
-              { icon: Lock, text: "Your account, not a link" },
-            ].map((item) => (
+            {benefits.map((item) => (
               <li
                 key={item.text}
                 className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3.5"
@@ -191,16 +186,11 @@ export default async function HomePage() {
           />
           <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-xl">
-              <h2 className="text-2xl font-semibold tracking-tight">
-                Not sure which course fits?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Tell me what you want to build and I&apos;ll point you at the right one, or tell you
-                honestly if nothing here fits yet.
-              </p>
+              <h2 className="text-2xl font-semibold tracking-tight">{t("ctaTitle")}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{t("ctaBody")}</p>
             </div>
             <Link href="/contact" className="btn btn-primary shrink-0">
-              Get in touch
+              {t("ctaButton")}
               <ArrowRight width={16} height={16} />
             </Link>
           </div>

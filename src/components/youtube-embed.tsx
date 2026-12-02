@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useMemo, useRef } from "react";
+import { useTranslations } from "next-intl";
 
 type YTPlayer = {
   playVideo(): void;
@@ -54,14 +55,6 @@ const IDLE_DELAY = 2800;
 const API_TIMEOUT = 15000;
 const FRAME_INTERVAL = 80;
 
-const ERROR_TEXT: Record<number, string> = {
-  2: "That video ID does not look valid.",
-  5: "This video cannot be played in the HTML5 player.",
-  100: "This video is private or has been removed.",
-  101: "The owner does not allow this video to be embedded.",
-  150: "The owner does not allow this video to be embedded.",
-};
-
 /** One shared loader: the YouTube API must only be injected once per document. */
 let apiPromise: Promise<void> | null = null;
 
@@ -114,9 +107,38 @@ type WebkitDocument = Document & { webkitFullscreenElement?: Element; webkitExit
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 
 export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
+  const t = useTranslations("player");
   const rootRef = useRef<HTMLDivElement>(null);
   const helpId = useId();
   const thumb = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/`;
+
+  // Built once per locale and read from a ref inside the imperative player code,
+  // so switching language never re-initialises the video.
+  const labels = useMemo(
+    () => ({
+      play: t("play"),
+      pause: t("pause"),
+      replay: t("replay"),
+      enterFullscreen: t("enterFullscreen"),
+      exitFullscreen: t("exitFullscreen"),
+      range: (current: string, duration: string) => t("timeRange", { current, duration }),
+      errors: {
+        2: t("errorInvalid"),
+        5: t("errorHtml5"),
+        100: t("errorRemoved"),
+        101: t("errorEmbed"),
+        150: t("errorEmbed"),
+      } as Record<number, string>,
+      errorGeneric: t("errorGeneric"),
+      errorTimeout: t("errorTimeout"),
+      errorNetwork: t("errorNetwork"),
+    }),
+    [t],
+  );
+  const labelsRef = useRef(labels);
+  useEffect(() => {
+    labelsRef.current = labels;
+  }, [labels]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -198,7 +220,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
     function syncDuration() {
       el.timeDuration.textContent = formatTime(duration);
       el.scrub.setAttribute("aria-valuemax", String(Math.round(duration)));
-      el.scrub.setAttribute("aria-valuetext", `${formatTime(playerTime())} of ${formatTime(duration)}`);
+      el.scrub.setAttribute("aria-valuetext", labelsRef.current.range(formatTime(playerTime()), formatTime(duration)));
     }
 
     function paint(ratio: number, seconds: number) {
@@ -206,7 +228,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
       el.fill.style.width = `${safeRatio * 100}%`;
       el.timeCurrent.textContent = formatTime(seconds);
       el.scrub.setAttribute("aria-valuenow", String(Math.round(seconds)));
-      el.scrub.setAttribute("aria-valuetext", `${formatTime(seconds)} of ${formatTime(duration)}`);
+      el.scrub.setAttribute("aria-valuetext", labelsRef.current.range(formatTime(seconds), formatTime(duration)));
     }
 
     function updateProgress() {
@@ -243,7 +265,11 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
       el.play.dataset.state = playState === STATE.ENDED ? "ended" : value ? "playing" : "paused";
       el.play.setAttribute(
         "aria-label",
-        value ? "Pause" : playState === STATE.ENDED ? "Replay" : "Play",
+        value
+          ? labelsRef.current.pause
+          : playState === STATE.ENDED
+            ? labelsRef.current.replay
+            : labelsRef.current.play,
       );
     }
 
@@ -335,7 +361,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
 
     function handleError(event: { data: number }) {
       setSpinner(false);
-      showError(ERROR_TEXT[event.data] ?? "This video could not be played.");
+      showError(labelsRef.current.errors[event.data] ?? labelsRef.current.errorGeneric);
     }
 
     function togglePlayback() {
@@ -380,7 +406,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
       const seconds = scrubRatio * duration;
       el.timeCurrent.textContent = formatTime(seconds);
       el.scrub.setAttribute("aria-valuenow", String(Math.round(seconds)));
-      el.scrub.setAttribute("aria-valuetext", `${formatTime(seconds)} of ${formatTime(duration)}`);
+      el.scrub.setAttribute("aria-valuetext", labelsRef.current.range(formatTime(seconds), formatTime(duration)));
     }
 
     function commitScrub() {
@@ -419,7 +445,10 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
       const active = Boolean(fullscreenElement());
       el.fullscreen.dataset.state = active ? "active" : "inactive";
       el.fullscreen.setAttribute("aria-pressed", String(active));
-      el.fullscreen.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+      el.fullscreen.setAttribute(
+        "aria-label",
+        active ? labelsRef.current.exitFullscreen : labelsRef.current.enterFullscreen,
+      );
 
       if (!active) {
         window.clearTimeout(idleTimer);
@@ -610,7 +639,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
     });
 
     apiTimer = window.setTimeout(() => {
-      if (!ready && !disposed) showError("YouTube took too long to load. Please try again.");
+      if (!ready && !disposed) showError(labelsRef.current.errorTimeout);
     }, API_TIMEOUT);
 
     void loadApi()
@@ -618,7 +647,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
         if (!disposed) createPlayer();
       })
       .catch(() => {
-        if (!disposed) showError("Could not reach YouTube. Check your connection and reload.");
+        if (!disposed) showError(labelsRef.current.errorNetwork);
       });
 
     return () => {
@@ -635,7 +664,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
   }, [id, title, thumb]);
 
   return (
-    <div ref={rootRef} className="ytc-player" aria-label="Video player">
+    <div ref={rootRef} className="ytc-player" aria-label={t("label")}>
       <div className="ytc-stage" data-ytc="stage">
         <div className="ytc-frame" data-ytc="mount" title={title} />
 
@@ -649,7 +678,8 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
           </span>
         </div>
 
-        <button className="ytc-poster" data-ytc="poster" type="button" aria-label={`Play ${title}`}>
+        <button className="ytc-poster" data-ytc="poster" type="button" aria-label={t("playTitle", { title })}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="ytc-poster__img"
             data-ytc="posterImg"
@@ -671,7 +701,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
         <div className="ytc-stage__spinner" data-ytc="spinner" hidden aria-hidden="true" />
 
         <div className="ytc-stage__error" data-ytc="error" hidden role="alert">
-          <p data-ytc="errorText">This video could not be loaded.</p>
+          <p data-ytc="errorText">{t("errorLoad")}</p>
         </div>
       </div>
 
@@ -681,7 +711,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
           data-ytc="scrub"
           role="slider"
           tabIndex={0}
-          aria-label="Seek"
+          aria-label={t("seek")}
           aria-valuemin={0}
           aria-valuemax={0}
           aria-valuenow={0}
@@ -696,7 +726,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
           </div>
         </div>
         <p className="sr-only" id={`${helpId}-help`}>
-          Use the left and right arrow keys to seek. Home and End jump to the start and end.
+          {t("help")}
         </p>
 
         <div className="ytc-controls__row">
@@ -705,7 +735,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
             data-ytc="play"
             type="button"
             data-state="paused"
-            aria-label="Play"
+            aria-label={t("play")}
           >
             <svg className="ytc-icon ytc-icon--play" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
               <path d="M8.6 5.1a1 1 0 0 1 1.54-.84l9.2 6.9a1 1 0 0 1 0 1.68l-9.2 6.9a1 1 0 0 1-1.54-.84V5.1Z" />
@@ -728,7 +758,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
             data-ytc="fullscreen"
             type="button"
             data-state="inactive"
-            aria-label="Enter fullscreen"
+            aria-label={t("enterFullscreen")}
             aria-pressed={false}
           >
             <svg className="ytc-icon ytc-icon--fs-enter" viewBox="0 0 24 24" focusable="false" aria-hidden="true">

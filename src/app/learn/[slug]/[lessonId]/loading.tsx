@@ -1,13 +1,15 @@
+import { getTranslations } from "next-intl/server";
 import { Skeleton, SkeletonText } from "@/components/skeletons";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTranslations("loading");
   return (
     <div
       className="mx-auto w-full max-w-[1500px] px-4 py-7 sm:px-6 sm:py-9"
       aria-busy="true"
       aria-live="polite"
     >
-      <span className="sr-only">Loading lesson…</span>
+      <span className="sr-only">{t("lesson")}</span>
 
       <div className="flex flex-wrap items-center gap-2">
         <Skeleton className="h-3 w-16" />

@@ -1,13 +1,15 @@
+import { getTranslations } from "next-intl/server";
 import { CourseGridSkeleton, Skeleton } from "@/components/skeletons";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTranslations("loading");
   return (
     <div
       className="mx-auto w-full max-w-[1500px] px-4 py-10 sm:px-6 sm:py-12"
       aria-busy="true"
       aria-live="polite"
     >
-      <span className="sr-only">Loading your courses…</span>
+      <span className="sr-only">{t("learn")}</span>
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>

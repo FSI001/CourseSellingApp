@@ -64,12 +64,10 @@ export const getSession = cache(async (): Promise<SessionUser | null> => {
   if (!token) return null;
 
   let subject: string | undefined;
-  let role: "admin" | "student" = "student";
 
   try {
     const { payload } = await jwtVerify(token, secretKey());
     subject = typeof payload.sub === "string" ? payload.sub : undefined;
-    role = payload.role === "admin" ? "admin" : "student";
   } catch {
     return null;
   }

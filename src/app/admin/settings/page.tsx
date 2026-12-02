@@ -25,15 +25,28 @@ type Field = {
   placeholder?: string;
   hint?: string;
   textarea?: boolean;
+  bangla?: boolean;
 };
 
 const siteFields: Field[] = [
   { key: "siteName", label: "Site name", placeholder: "MarkUp" },
   { key: "tagline", label: "Tagline", placeholder: "Practical courses, taught properly." },
   {
+    key: "taglineBn",
+    label: "Tagline (Bangla)",
+    bangla: true,
+    placeholder: "কাজে লাগে এমন কোর্স, ঠিকভাবে শেখানো",
+  },
+  {
     key: "heroTitle",
     label: "Home hero title",
     placeholder: "Learn the skills you actually need.",
+  },
+  {
+    key: "heroTitleBn",
+    label: "Home hero title (Bangla)",
+    bangla: true,
+    placeholder: "যে দক্ষতাগুলো সত্যিই দরকার, সেগুলো শিখুন।",
   },
   {
     key: "heroSubtitle",
@@ -42,9 +55,22 @@ const siteFields: Field[] = [
     placeholder: "One or two sentences about what you teach.",
   },
   {
+    key: "heroSubtitleBn",
+    label: "Home hero text (Bangla)",
+    textarea: true,
+    bangla: true,
+    placeholder: "আপনি কী শেখান, তা এক-দুই বাক্যে লিখুন।",
+  },
+  {
     key: "footerNote",
     label: "Footer note",
     placeholder: "Every course is built by hand, one lesson at a time.",
+  },
+  {
+    key: "footerNoteBn",
+    label: "Footer note (Bangla)",
+    bangla: true,
+    placeholder: "প্রতিটি কোর্স হাতে গড়া, এক পাঠে এক ধাপ।",
   },
 ];
 
@@ -127,6 +153,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
                   <textarea
                     id={field.key}
                     name={field.key}
+                    lang={field.bangla ? "bn" : undefined}
                     className="textarea min-h-24"
                     placeholder={field.placeholder}
                     defaultValue={settings[field.key]}
@@ -135,6 +162,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
                   <input
                     id={field.key}
                     name={field.key}
+                    lang={field.bangla ? "bn" : undefined}
                     className="input"
                     placeholder={field.placeholder}
                     defaultValue={settings[field.key]}

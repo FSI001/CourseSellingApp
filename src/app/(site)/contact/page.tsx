@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, CheckCircle, Mail, MessageSquare } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
 import { getPublishedCourses, getSettings } from "@/lib/data";
 import { submitContact } from "@/lib/actions/contact";
+import { localized } from "@/i18n/content";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Ask about a course, or arrange to buy one.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("contact");
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
 
 type SearchParams = Promise<{
   course?: string | string[];
@@ -22,43 +24,47 @@ function single(value: string | string[] | undefined) {
   return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
 }
 
-const errors: Record<string, string> = {
-  name: "Please tell me your name.",
-  email: "That email address doesn't look right.",
-  message: "Please write a little more so I can help.",
-  rate: "That's a few messages in a row. Please wait a minute and try again.",
-};
+const ERROR_KEYS = ["name", "email", "message", "rate"] as const;
 
 export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const selectedCourse = single(params.course);
   const sent = single(params.sent) === "1";
-  const error = errors[single(params.error)];
+  const errorKey = single(params.error);
+  const hasError = (ERROR_KEYS as readonly string[]).includes(errorKey);
 
-  const [settings, courses] = await Promise.all([getSettings(), getPublishedCourses()]);
+  const [settings, courses, t, locale] = await Promise.all([
+    getSettings(),
+    getPublishedCourses(),
+    getTranslations("contact"),
+    getLocale(),
+  ]);
+
+  const error = hasError ? t(`errors.${errorKey}`) : "";
   const preselected = courses.find((course) => course.slug === selectedCourse);
+  const preselectedTitle = preselected
+    ? localized(locale, preselected.title, preselected.titleBn)
+    : "";
 
   return (
     <div className="page py-14 sm:py-16">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div>
-          <span className="eyebrow">Contact</span>
+          <span className="eyebrow">{t("eyebrow")}</span>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {preselected ? `Let's get you into ${preselected.title}` : "Ask me anything"}
+            {preselected ? t("titleWithCourse", { course: preselectedTitle }) : t("title")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            {preselected
-              ? "Send this form and I'll reply with the payment details and set up your account. No card forms, no checkout page."
-              : "Questions about a course, a bulk licence, or which one fits your goals? Write below and I'll answer personally."}
+            {preselected ? t("bodyWithCourse") : t("body")}
           </p>
 
           {sent ? (
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-4 text-sm text-emerald-200">
               <CheckCircle width={18} height={18} className="mt-0.5 shrink-0" />
               <p>
-                Message sent. I usually reply within one working day.{" "}
+                {t("sent")}{" "}
                 <Link href="/courses" className="underline underline-offset-2">
-                  Keep browsing courses
+                  {t("keepBrowsing")}
                 </Link>
                 .
               </p>
@@ -75,13 +81,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="label">
-                  Your name
+                  {t("name")}
                 </label>
                 <input id="name" name="name" className="input" required autoComplete="name" />
               </div>
               <div>
                 <label htmlFor="email" className="label">
-                  Email
+                  {t("email")}
                 </label>
                 <input
                   id="email"
@@ -96,13 +102,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
 
             <div>
               <label htmlFor="course" className="label">
-                Which course?
+                {t("course")}
               </label>
               <select id="course" name="course" className="select" defaultValue={selectedCourse}>
-                <option value="">Not sure yet / general question</option>
+                <option value="">{t("coursePlaceholder")}</option>
                 {courses.map((course) => (
                   <option key={course.id} value={course.slug}>
-                    {course.title}
+                    {localized(locale, course.title, course.titleBn)}
                   </option>
                 ))}
               </select>
@@ -110,7 +116,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
 
             <div>
               <label htmlFor="message" className="label">
-                Message
+                {t("message")}
               </label>
               <textarea
                 id="message"
@@ -118,21 +124,17 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
                 className="textarea"
                 required
                 defaultValue={
-                  preselected
-                    ? `Hi, I'd like to buy ${preselected.title}. Please send me the payment details.`
-                    : ""
+                  preselected ? t("messageTemplate", { course: preselectedTitle }) : ""
                 }
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <SubmitButton className="btn btn-primary" pendingLabel="Sending message…">
-                Send message
+              <SubmitButton className="btn btn-primary" pendingLabel={t("sending")}>
+                {t("submit")}
                 <ArrowRight width={16} height={16} />
               </SubmitButton>
-              <p className="text-xs text-faint">
-                Your details are only used to reply to you.
-              </p>
+              <p className="text-xs text-faint">{t("privacy")}</p>
             </div>
           </form>
         </div>
@@ -140,31 +142,28 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         <aside className="space-y-4">
           <div className="card p-6">
             <Mail width={20} height={20} className="text-accent" />
-            <h2 className="mt-4 text-sm font-semibold">Prefer email?</h2>
+            <h2 className="mt-4 text-sm font-semibold">{t("preferEmail")}</h2>
             <a
               href={`mailto:${settings.contactEmail}`}
               className="mt-1 block break-all text-sm text-accent hover:underline"
             >
               {settings.contactEmail}
             </a>
-            <p className="mt-3 text-xs leading-relaxed text-faint">
-              Replies usually arrive within one working day.
-            </p>
+            <p className="mt-3 text-xs leading-relaxed text-faint">{t("replies")}</p>
           </div>
 
           <div className="card p-6">
             <MessageSquare width={20} height={20} className="text-accent" />
-            <h2 className="mt-4 text-sm font-semibold">How buying works</h2>
+            <h2 className="mt-4 text-sm font-semibold">{t("howBuying")}</h2>
             <ol className="mt-3 space-y-3 text-xs leading-relaxed text-muted">
               <li>
-                <span className="text-ink">1.</span> Send the form with the course you want.
+                <span className="text-ink">1.</span> {t("steps.0")}
               </li>
               <li>
-                <span className="text-ink">2.</span> I reply with the price in Taka and how to pay.
+                <span className="text-ink">2.</span> {t("steps.1")}
               </li>
               <li>
-                <span className="text-ink">3.</span> Your account is created and every lesson
-                unlocks.
+                <span className="text-ink">3.</span> {t("steps.2")}
               </li>
             </ol>
           </div>

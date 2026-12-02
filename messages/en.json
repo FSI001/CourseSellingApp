@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "title": "MarkUp — practical courses, taught properly",
+    "description": "Focused, project-based courses with downloadable resources and lifetime access to every update."
+  },
+  "common": {
+    "home": "Home",
+    "courses": "Courses",
+    "about": "About",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "admin": "Admin",
+    "adminPanel": "Admin panel",
+    "myCourses": "My courses",
+    "browseCourses": "Browse courses",
+    "allCourses": "All courses",
+    "download": "Download",
+    "free": "Free",
+    "featured": "Featured",
+    "draft": "Draft",
+    "purchase": "Purchase course",
+    "continueLearning": "Continue learning",
+    "startCourse": "Start course",
+    "continue": "Continue",
+    "seeTheCourse": "See the course",
+    "backToCourse": "Back to course",
+    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "sectionCount": "{count, plural, one {# section} other {# sections}}",
+    "fileCount": "{count, plural, one {# file} other {# files}}",
+    "freeLessonCount": "{count, plural, one {# free lesson} other {# free lessons}}",
+    "minutes": "{count} min",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "viewSite": "View site",
+    "switchLanguage": "Switch to Bangla",
+    "switchTo": "বাংলা"
+  },
+  "nav": {
+    "courses": "Courses",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "learn": "Learn",
+    "talk": "Talk to me",
+    "rights": "© {year} {siteName}. All rights reserved.",
+    "personal": "Courses are for personal use. Please don't share course material."
+  },
+  "home": {
+    "ctaAsk": "Ask a question",
+    "statsCourses": "Courses",
+    "statsLessons": "Lessons",
+    "statsStudents": "Students learning",
+    "statsAccess": "Access",
+    "statsLifetime": "Lifetime",
+    "startHere": "Start here",
+    "featuredTitle": "Courses built around real work",
+    "empty": "No courses are published yet. Sign in to the admin panel to add the first one.",
+    "openAdmin": "Open admin",
+    "howTitle": "How it works",
+    "howHeading": "Three steps, no checkout maze",
+    "howBody": "Payments are handled personally for now, so you talk to a person, not a payment widget.",
+    "steps": {
+      "0": {
+        "title": "Pick a course",
+        "body": "Every course page lists the full curriculum, the free preview lessons and every file you get."
+      },
+      "1": {
+        "title": "Send a message",
+        "body": "Hit purchase and tell me which course you want. I reply with the details and how to pay."
+      },
+      "2": {
+        "title": "Start learning",
+        "body": "You get your own account, every video, every download, and lifetime access to updates."
+      }
+    },
+    "getTitle": "What you get",
+    "getHeading": "Everything stays yours",
+    "getBody": "No subscriptions, no expiring links. Watch the lessons whenever you like and keep the files that come with them.",
+    "benefits": {
+      "0": "Structured lessons, in order",
+      "1": "Progress you can track",
+      "2": "PDFs, slides and templates",
+      "3": "Your account, not a link"
+    },
+    "ctaTitle": "Not sure which course fits?",
+    "ctaBody": "Tell me what you want to build and I'll point you at the right one, or tell you honestly if nothing here fits yet.",
+    "ctaButton": "Get in touch"
+  },
+  "about": {
+    "eyebrow": "About",
+    "metaTitle": "About",
+    "metaDescription": "How these courses are built and who they are for.",
+    "intro": "{siteName} is a small, independent library of courses. Every lesson is recorded by hand, edited, and paired with the files you need to actually finish the work.",
+    "noUpsell": "There is no subscription and no upsell ladder. You buy a course, you get the course, and you keep it, including everything added later.",
+    "statCourses": "Courses",
+    "statLessons": "Lessons",
+    "statEnrollments": "Enrollments",
+    "howHeading": "How the courses are built",
+    "how": {
+      "0": {
+        "title": "Project first",
+        "body": "Every course starts from something you will build, not a list of features to memorise."
+      },
+      "1": {
+        "title": "Short lessons",
+        "body": "Each video covers one idea. You can finish a lesson on a coffee break and come back later."
+      },
+      "2": {
+        "title": "Files you keep",
+        "body": "Slides, PDFs, templates and reference sheets are attached to the lessons that need them."
+      },
+      "3": {
+        "title": "Free previews",
+        "body": "Lessons marked free are open to everyone, so you can judge the teaching before buying."
+      }
+    },
+    "whoHeading": "Who it's for",
+    "whoP1": "People who learn by doing and want a straight path through a subject, without an hour-long introduction before the first useful sentence.",
+    "whoP2": "If you are already an expert, some courses will be too slow. The free previews are there so you can check before spending anything.",
+    "downloadTitle": "Everything is downloadable",
+    "downloadBody": "Course files are regular PDFs, slides and documents. Keep them, print them, annotate them.",
+    "ctaTitle": "Ready to start?",
+    "ctaBody": "Browse the catalogue, or ask me which course fits."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "metaTitle": "Contact",
+    "metaDescription": "Ask about a course, or arrange to buy one.",
+    "titleWithCourse": "Let's get you into {course}",
+    "title": "Ask me anything",
+    "bodyWithCourse": "Send this form and I'll reply with the payment details and set up your account. No card forms, no checkout page.",
+    "body": "Questions about a course, a bulk licence, or which one fits your goals? Write below and I'll answer personally.",
+    "sent": "Message sent. I usually reply within one working day.",
+    "keepBrowsing": "Keep browsing courses",
+    "errors": {
+      "name": "Please tell me your name.",
+      "email": "That email address doesn't look right.",
+      "message": "Please write a little more so I can help.",
+      "rate": "That's a few messages in a row. Please wait a minute and try again."
+    },
+    "name": "Your name",
+    "email": "Email",
+    "course": "Which course?",
+    "coursePlaceholder": "Not sure yet / general question",
+    "message": "Message",
+    "messageTemplate": "Hi, I'd like to buy {course}. Please send me the payment details.",
+    "submit": "Send message",
+    "sending": "Sending message…",
+    "privacy": "Your details are only used to reply to you.",
+    "preferEmail": "Prefer email?",
+    "replies": "Replies usually arrive within one working day.",
+    "howBuying": "How buying works",
+    "steps": {
+      "0": "Send the form with the course you want.",
+      "1": "I reply with the price in Taka and how to pay.",
+      "2": "Your account is created and every lesson unlocks."
+    }
+  },
+  "login": {
+    "title": "Sign in",
+    "metaTitle": "Sign in",
+    "subtitle": "Use the email and password you were given when you bought a course.",
+    "errors": {
+      "invalid": "That email and password don't match an account.",
+      "missing": "Enter your email and password."
+    },
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "pending": "Signing in…",
+    "noAccount": "No account yet?",
+    "link": "Send a message",
+    "tail": "and you'll get one after your purchase."
+  },
+  "courses": {
+    "eyebrow": "The catalogue",
+    "title": "Courses",
+    "metaTitle": "Courses",
+    "metaDescription": "Browse every course, see the full curriculum and the free preview lessons.",
+    "intro": "Each course is a complete path: ordered lessons, files you keep, and free previews so you can see the teaching style before you buy.",
+    "search": "Search courses",
+    "allCategories": "All categories",
+    "emptyPublished": "No courses are published yet. Check back soon.",
+    "emptySearch": "Nothing matches that search. Try a different word or category.",
+    "clearFilters": "Clear filters",
+    "count": "{count, plural, one {# course} other {# courses}}"
+  },
+  "course": {
+    "notFound": "Course not found",
+    "aboutCourse": "About this course",
+    "whatLearn": "What you'll learn",
+    "curriculum": "Curriculum",
+    "curriculumEmpty": "The curriculum is being written.",
+    "curriculumMeta": "{count, plural, one {# lesson} other {# lessons}} · {duration}",
+    "courseFiles": "Course files",
+    "courseFilesBody": "PDFs, slides and templates that come with the course.",
+    "noFiles": "No files attached yet.",
+    "withTheCourse": "With the course",
+    "onePayment": "one payment",
+    "accessNote": "You'll be taken to the contact page. Payments are arranged personally, then your account is created.",
+    "features": {
+      "lessonsOfVideo": "{count, plural, one {# lesson} other {# lessons}}, {duration} of video",
+      "downloadables": "{count, plural, one {# downloadable file} other {# downloadable files}}",
+      "lifetime": "Lifetime access and future updates",
+      "questions": "Ask questions any time"
+    },
+    "signedInAs": "Signed in as {email}.",
+    "goToMyCourses": "Go to my courses",
+    "alreadyBought": "Already bought this course?",
+    "haveAccess": "You have access to this course",
+    "tryTitle": "Try before you buy",
+    "tryBody": "{count, plural, one {# lesson is} other {# lessons are}} open to everyone. No account needed."
+  },
+  "preview": {
+    "freePreview": "Free preview",
+    "noMedia": "This lesson has no video or file attached yet.",
+    "previewOf": "Preview {current} of {total}",
+    "fullCourse": "Full course",
+    "seeCurriculum": "See the curriculum",
+    "notFound": "Lesson not found",
+    "metaTitle": "{lesson} — free preview"
+  },
+  "learn": {
+    "eyebrow": "My courses",
+    "welcome": "Welcome back, {name}.",
+    "welcomeAnon": "Welcome back.",
+    "subtitleEmpty": "Your courses will appear here.",
+    "subtitle": "Pick up where you left off, or start something new.",
+    "browseCatalogue": "Browse the catalogue",
+    "adminNote": "You're an admin, so every course is open to you, drafts included.",
+    "emptyTitle": "No courses yet",
+    "emptyBody": "Once a course is added to your account, it shows up here with every lesson and file unlocked.",
+    "seeCourses": "See the courses",
+    "progress": "{done} of {total, plural, one {# lesson} other {# lessons}}"
+  },
+  "learnCourse": {
+    "back": "My courses",
+    "noSubtitle": "This course isn't in your account yet. Buy it once and every lesson unlocks.",
+    "lessonsEmpty": "The lessons for this course are still being written. Check back soon.",
+    "locked": "This course isn't in your account, and none of its lessons are open previews.",
+    "seeInside": "See what's inside"
+  },
+  "lesson": {
+    "notFound": "Lesson not found",
+    "locked": "This lesson is part of the full course. Buy it once and every lesson and file unlocks.",
+    "purchaseWithPrice": "Purchase course · {price}",
+    "freePreview": "Free preview",
+    "completed": "Completed",
+    "notes": "Lesson notes",
+    "files": "Files for this course",
+    "enjoy": "Enjoying the preview?",
+    "enjoyBody": "Get the other {count, plural, one {# lesson} other {# lessons}} and every downloadable file.",
+    "previous": "Previous",
+    "next": "Next lesson",
+    "allCourses": "All courses",
+    "markComplete": "Mark complete",
+    "markingComplete": "Marking complete…",
+    "doneUndo": "Done · undo",
+    "undoing": "Undoing…",
+    "progress": "Course progress",
+    "progressCount": "{done} of {total, plural, one {# lesson} other {# lessons}}",
+    "backToMyCourses": "Back to my courses",
+    "noMedia": "This lesson has no video or file attached yet."
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "body": "The link may be old, or the course may have been unpublished. Try the catalogue instead.",
+    "browse": "Browse courses",
+    "home": "Home"
+  },
+  "player": {
+    "label": "Video player",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "playTitle": "Play {title}",
+    "seek": "Seek",
+    "enterFullscreen": "Enter fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "help": "Use the left and right arrow keys to seek. Home and End jump to the start and end.",
+    "timeRange": "{current} of {duration}",
+    "errorInvalid": "That video ID does not look valid.",
+    "errorHtml5": "This video cannot be played in the HTML5 player.",
+    "errorRemoved": "This video is private or has been removed.",
+    "errorEmbed": "The owner does not allow this video to be embedded.",
+    "errorGeneric": "This video could not be played.",
+    "errorLoad": "This video could not be loaded.",
+    "errorTimeout": "YouTube took too long to load. Please try again.",
+    "errorNetwork": "Could not reach YouTube. Check your connection and reload."
+  },
+  "loading": {
+    "page": "Loading page…",
+    "courses": "Loading courses…",
+    "course": "Loading course…",
+    "preview": "Loading preview lesson…",
+    "contact": "Loading contact form…",
+    "login": "Loading sign in form…",
+    "learn": "Loading your courses…",
+    "lesson": "Loading lesson…"
+  },
+  "levels": {
+    "ssc": "SSC",
+    "hsc": "HSC",
+    "other": "Other"
+  }
+}

@@ -1,9 +1,11 @@
+import { getTranslations } from "next-intl/server";
 import { FieldSkeleton, Skeleton, SkeletonText } from "@/components/skeletons";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTranslations("loading");
   return (
     <div className="page py-14 sm:py-16" aria-busy="true" aria-live="polite">
-      <span className="sr-only">Loading contact form…</span>
+      <span className="sr-only">{t("contact")}</span>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div>

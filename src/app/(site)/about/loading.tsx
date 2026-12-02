@@ -1,9 +1,11 @@
+import { getTranslations } from "next-intl/server";
 import { Skeleton, SkeletonText } from "@/components/skeletons";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTranslations("loading");
   return (
     <div className="page py-14 sm:py-16" aria-busy="true" aria-live="polite">
-      <span className="sr-only">Loading page…</span>
+      <span className="sr-only">{t("page")}</span>
 
       <div className="max-w-2xl">
         <Skeleton className="h-2.5 w-16" />

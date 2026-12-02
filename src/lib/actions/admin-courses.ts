@@ -60,13 +60,23 @@ export async function saveCourse(formData: FormData) {
     .filter(Boolean)
     .slice(0, 12);
 
+  const highlightsBn = field(formData, "highlights_bn")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 12);
+
   const coverFileId = field(formData, "coverFileId");
   const values = {
     title,
+    titleBn: field(formData, "title_bn"),
     slug,
     subtitle: field(formData, "subtitle"),
+    subtitleBn: field(formData, "subtitle_bn"),
     description: field(formData, "description"),
+    descriptionBn: field(formData, "description_bn"),
     highlights,
+    highlightsBn,
     level,
     priceCents: Number.isFinite(price) ? price : 0,
     durationMinutes: Number.isFinite(duration) ? duration : 0,

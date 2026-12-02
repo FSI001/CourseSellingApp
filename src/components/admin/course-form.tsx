@@ -100,6 +100,73 @@ export function CourseForm({ course, uploadMode, blobAccess }: Props) {
           />
         </div>
 
+        <div className="sm:col-span-2 rounded-xl border border-line bg-surface-2/40 p-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+            Bangla (optional)
+          </p>
+          <p className="mt-1 text-xs text-faint">
+            Shown when a reader picks বাংলা. Leave a field empty to fall back to the English text.
+          </p>
+
+          <div className="mt-4 grid gap-4">
+            <div>
+              <label htmlFor="title_bn" className="label">
+                Title (Bangla)
+              </label>
+              <input
+                id="title_bn"
+                name="title_bn"
+                lang="bn"
+                className="input"
+                defaultValue={course?.titleBn ?? ""}
+                placeholder="শূন্য থেকে ডিজাইন সিস্টেম"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="subtitle_bn" className="label">
+                Short description (Bangla)
+              </label>
+              <input
+                id="subtitle_bn"
+                name="subtitle_bn"
+                lang="bn"
+                className="input"
+                defaultValue={course?.subtitleBn ?? ""}
+                placeholder="এক বাক্যে বলুন কোর্সটি কার জন্য।"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="description_bn" className="label">
+                Full description (Bangla)
+              </label>
+              <textarea
+                id="description_bn"
+                name="description_bn"
+                lang="bn"
+                className="textarea min-h-32"
+                defaultValue={course?.descriptionBn ?? ""}
+                placeholder="কয়েকটি অনুচ্ছেদ লিখুন। অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন রাখুন।"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="highlights_bn" className="label">
+                What you&apos;ll learn (Bangla, one per line)
+              </label>
+              <textarea
+                id="highlights_bn"
+                name="highlights_bn"
+                lang="bn"
+                className="textarea"
+                defaultValue={(course?.highlightsBn ?? []).join("\n")}
+                placeholder={"ডিজাইন টোকেন পাইপলাইন বানান\nঅ্যাক্সেসিবল কম্পোনেন্ট লিখুন"}
+              />
+            </div>
+          </div>
+        </div>
+
         <div>
           <label htmlFor="level" className="label">
             Category

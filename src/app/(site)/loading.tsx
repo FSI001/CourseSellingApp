@@ -1,9 +1,11 @@
+import { getTranslations } from "next-intl/server";
 import { CourseGridSkeleton, Skeleton, SkeletonText } from "@/components/skeletons";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTranslations("loading");
   return (
     <div aria-busy="true" aria-live="polite">
-      <span className="sr-only">Loading page…</span>
+      <span className="sr-only">{t("page")}</span>
 
       <section className="border-b border-line">
         <div className="page py-20 sm:py-28">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,6 +25,7 @@ import {
   isEnrolled,
 } from "@/lib/data";
 import { formatBytes, formatDuration, formatPrice } from "@/lib/format";
+import { localized } from "@/i18n/content";
 
 export const dynamic = "force-dynamic";
 
@@ -31,19 +33,30 @@ type PageProps = { params: Promise<{ slug: string; lessonId: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, lessonId } = await params;
-  const course = await getCourseBySlug(slug);
+  const [course, t, locale] = await Promise.all([
+    getCourseBySlug(slug),
+    getTranslations("lesson"),
+    getLocale(),
+  ]);
   const lesson = course?.sections
     .flatMap((section) => section.lessons)
     .find((item) => item.id === lessonId);
-  if (!course || !lesson) return { title: "Lesson not found" };
-  return { title: `${lesson.title} — ${course.title}` };
+  if (!course || !lesson) return { title: t("notFound") };
+  return {
+    title: `${localized(locale, lesson.title, lesson.titleBn)} — ${localized(locale, course.title, course.titleBn)}`,
+  };
 }
 
 export default async function LessonPage({ params }: PageProps) {
   const { slug, lessonId } = await params;
   const user = await requireUser(`/learn/${slug}/${lessonId}`);
 
-  const course = await getCourseBySlug(slug, { includeUnpublished: user.role === "admin" });
+  const [course, t, tc, locale] = await Promise.all([
+    getCourseBySlug(slug, { includeUnpublished: user.role === "admin" }),
+    getTranslations("lesson"),
+    getTranslations("common"),
+    getLocale(),
+  ]);
   if (!course) notFound();
 
   const sections = course.sections.map((section, sectionIndex) => ({
@@ -54,6 +67,7 @@ export default async function LessonPage({ params }: PageProps) {
       sectionIndex,
       lessonIndex,
       sectionTitle: section.title,
+      sectionTitleBn: section.titleBn,
     })),
   }));
   const flat = sections.flatMap((section) => section.lessons);
@@ -73,17 +87,22 @@ export default async function LessonPage({ params }: PageProps) {
   const doneCount = flat.filter((item) => completed.has(item.id)).length;
   const percent = flat.length > 0 ? Math.round((doneCount / flat.length) * 100) : 0;
 
+  const courseTitle = localized(locale, course.title, course.titleBn);
+  const lessonTitle = localized(locale, lesson.title, lesson.titleBn);
+  const lessonDescription = localized(locale, lesson.description, lesson.descriptionBn);
+  const sectionTitle = localized(locale, lesson.sectionTitle, lesson.sectionTitleBn);
+
   const breadcrumbs = (
     <nav className="flex flex-wrap items-center gap-2 text-xs text-faint">
       <Link href="/learn" className="transition-colors hover:text-ink">
-        My courses
+        {tc("myCourses")}
       </Link>
       <span>/</span>
       <Link href={`/learn/${course.slug}`} className="transition-colors hover:text-ink">
-        {course.title}
+        {courseTitle}
       </Link>
       <span>/</span>
-      <span className="truncate text-muted">{lesson.title}</span>
+      <span className="truncate text-muted">{lessonTitle}</span>
     </nav>
   );
 
@@ -95,20 +114,18 @@ export default async function LessonPage({ params }: PageProps) {
           <span className="mx-auto grid h-11 w-11 place-items-center rounded-lg border border-line bg-surface-2 text-faint">
             <Lock width={19} height={19} />
           </span>
-          <h1 className="mt-5 text-xl font-semibold tracking-tight">{lesson.title}</h1>
-          <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            This lesson is part of the full course. Buy it once and every lesson and file unlocks.
-          </p>
+          <h1 className="mt-5 text-xl font-semibold tracking-tight">{lessonTitle}</h1>
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">{t("locked")}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={`/contact?course=${encodeURIComponent(course.slug)}`}
               className="btn btn-primary"
             >
-              Purchase course · {formatPrice(course.priceCents)}
+              {t("purchaseWithPrice", { price: formatPrice(course.priceCents, locale) })}
               <ArrowRight width={15} height={15} />
             </Link>
             <Link href={`/courses/${course.slug}`} className="btn btn-outline">
-              See the course
+              {tc("seeTheCourse")}
             </Link>
           </div>
         </div>
@@ -123,29 +140,29 @@ export default async function LessonPage({ params }: PageProps) {
       <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_340px] xl:gap-9">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="chip">{lesson.sectionTitle}</span>
-            {lesson.isFree ? <span className="chip chip-accent">Free preview</span> : null}
+            <span className="chip">{sectionTitle}</span>
+            {lesson.isFree ? <span className="chip chip-accent">{t("freePreview")}</span> : null}
             {completed.has(lesson.id) ? (
               <span className="chip border-emerald-900/60 text-emerald-300">
                 <Check width={12} height={12} />
-                Completed
+                {t("completed")}
               </span>
             ) : null}
             {lesson.durationMinutes > 0 ? (
               <span className="inline-flex items-center gap-1.5 text-xs text-faint">
                 <Clock width={14} height={14} />
-                {formatDuration(lesson.durationMinutes)}
+                {formatDuration(lesson.durationMinutes, locale)}
               </span>
             ) : null}
           </div>
 
           <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-            {lesson.title}
+            {lessonTitle}
           </h1>
 
           {lesson.youtubeId ? (
             <div className="mt-6">
-              <YouTubeEmbed id={lesson.youtubeId} title={lesson.title} />
+              <YouTubeEmbed id={lesson.youtubeId} title={lessonTitle} />
             </div>
           ) : file ? (
             <div className="card mt-6 flex flex-wrap items-center gap-4 p-5">
@@ -154,17 +171,15 @@ export default async function LessonPage({ params }: PageProps) {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{file.name}</p>
-                <p className="text-xs text-faint">{formatBytes(file.size)}</p>
+                <p className="text-xs text-faint">{formatBytes(file.size, locale)}</p>
               </div>
               <a href={`/api/files/${file.id}`} className="btn btn-outline btn-sm shrink-0">
                 <Download width={14} height={14} />
-                Download
+                {tc("download")}
               </a>
             </div>
           ) : (
-            <div className="card mt-6 p-6 text-sm text-muted">
-              This lesson has no video or file attached yet.
-            </div>
+            <div className="card mt-6 p-6 text-sm text-muted">{t("noMedia")}</div>
           )}
 
           {lesson.youtubeId && file ? (
@@ -173,22 +188,22 @@ export default async function LessonPage({ params }: PageProps) {
               className="mt-3 inline-flex items-center gap-2 text-xs text-accent hover:underline"
             >
               <Download width={13} height={13} />
-              {file.name} · {formatBytes(file.size)}
+              {file.name} · {formatBytes(file.size, locale)}
             </a>
           ) : null}
 
-          {lesson.description ? (
+          {lessonDescription ? (
             <section className="mt-8">
-              <h2 className="text-sm font-semibold">Lesson notes</h2>
+              <h2 className="text-sm font-semibold">{t("notes")}</h2>
               <div className="mt-3">
-                <Paragraphs text={lesson.description} />
+                <Paragraphs text={lessonDescription} />
               </div>
             </section>
           ) : null}
 
           {course.resources.length > 0 ? (
             <section className="mt-9">
-              <h2 className="text-sm font-semibold">Files for this course</h2>
+              <h2 className="text-sm font-semibold">{t("files")}</h2>
               <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line">
                 {course.resources.map((resource) => (
                   <li
@@ -199,7 +214,7 @@ export default async function LessonPage({ params }: PageProps) {
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm text-ink">{resource.title}</p>
                       <p className="truncate text-xs text-faint">
-                        {resource.name} · {formatBytes(resource.size)}
+                        {resource.name} · {formatBytes(resource.size, locale)}
                       </p>
                     </div>
                     <a
@@ -207,7 +222,7 @@ export default async function LessonPage({ params }: PageProps) {
                       className="btn btn-outline btn-sm shrink-0"
                     >
                       <Download width={14} height={14} />
-                      Download
+                      {tc("download")}
                     </a>
                   </li>
                 ))}
@@ -218,17 +233,16 @@ export default async function LessonPage({ params }: PageProps) {
           {!enrolled ? (
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent/30 bg-accent/[0.06] p-5">
               <div>
-                <p className="text-sm font-semibold">Enjoying the preview?</p>
+                <p className="text-sm font-semibold">{t("enjoy")}</p>
                 <p className="mt-1 text-xs text-muted">
-                  Get the other {flat.length - flat.filter((item) => item.isFree).length} lessons
-                  and every downloadable file.
+                  {t("enjoyBody", { count: flat.length - flat.filter((item) => item.isFree).length })}
                 </p>
               </div>
               <Link
                 href={`/contact?course=${encodeURIComponent(course.slug)}`}
                 className="btn btn-primary btn-sm shrink-0"
               >
-                Purchase course
+                {tc("purchase")}
                 <ArrowRight width={14} height={14} />
               </Link>
             </div>
@@ -238,12 +252,12 @@ export default async function LessonPage({ params }: PageProps) {
             {previous ? (
               <Link href={`/learn/${course.slug}/${previous.id}`} className="btn btn-ghost btn-sm">
                 <ArrowLeft width={15} height={15} />
-                Previous
+                {t("previous")}
               </Link>
             ) : (
               <Link href="/learn" className="btn btn-ghost btn-sm">
                 <ArrowLeft width={15} height={15} />
-                My courses
+                {tc("myCourses")}
               </Link>
             )}
 
@@ -259,17 +273,17 @@ export default async function LessonPage({ params }: PageProps) {
                 className={`btn btn-sm ${
                   completed.has(lesson.id) ? "btn-outline" : "btn-primary"
                 }`}
-                pendingLabel={completed.has(lesson.id) ? "Undoing…" : "Marking complete…"}
+                pendingLabel={completed.has(lesson.id) ? t("undoing") : t("markingComplete")}
               >
                 {completed.has(lesson.id) ? (
                   <>
                     <CheckCircle width={14} height={14} />
-                    Done · undo
+                    {t("doneUndo")}
                   </>
                 ) : (
                   <>
                     <Check width={14} height={14} />
-                    Mark complete
+                    {t("markComplete")}
                   </>
                 )}
               </SubmitButton>
@@ -279,12 +293,12 @@ export default async function LessonPage({ params }: PageProps) {
           <div className="mt-4 flex justify-end">
             {next ? (
               <Link href={`/learn/${course.slug}/${next.id}`} className="btn btn-outline btn-sm">
-                Next lesson
+                {t("next")}
                 <ArrowRight width={15} height={15} />
               </Link>
             ) : (
               <Link href="/learn" className="btn btn-outline btn-sm">
-                All courses
+                {t("allCourses")}
                 <ArrowRight width={15} height={15} />
               </Link>
             )}
@@ -295,13 +309,11 @@ export default async function LessonPage({ params }: PageProps) {
           <div className="card overflow-hidden lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
             <div className="border-b border-line p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
-                Course progress
+                {t("progress")}
               </p>
-              <h2 className="mt-1.5 text-sm font-semibold leading-snug">{course.title}</h2>
+              <h2 className="mt-1.5 text-sm font-semibold leading-snug">{courseTitle}</h2>
               <div className="mt-3 flex items-center justify-between text-[11px] text-faint">
-                <span>
-                  {doneCount} of {flat.length} lessons
-                </span>
+                <span>{t("progressCount", { done: doneCount, total: flat.length })}</span>
                 <span className="font-semibold text-muted">{percent}%</span>
               </div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3">
@@ -314,14 +326,15 @@ export default async function LessonPage({ params }: PageProps) {
                 href="/learn"
                 className="mt-3 inline-block text-xs text-accent hover:underline"
               >
-                Back to my courses
+                {t("backToMyCourses")}
               </Link>
             </div>
 
             {sections.map((section) => (
               <div key={section.id}>
                 <p className="px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-faint">
-                  {String(section.sectionIndex + 1).padStart(2, "0")} · {section.title}
+                  {String(section.sectionIndex + 1).padStart(2, "0")} ·{" "}
+                  {localized(locale, section.title, section.titleBn)}
                 </p>
                 <ul>
                   {section.lessons.map((item) => {
@@ -348,10 +361,12 @@ export default async function LessonPage({ params }: PageProps) {
                             )}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate leading-snug">{item.title}</span>
+                            <span className="block truncate leading-snug">
+                              {localized(locale, item.title, item.titleBn)}
+                            </span>
                             {item.durationMinutes > 0 ? (
                               <span className="mt-0.5 block text-[10px] text-faint">
-                                {item.durationMinutes} min
+                                {tc("minutes", { count: item.durationMinutes })}
                               </span>
                             ) : null}
                           </span>

@@ -42,9 +42,13 @@ export const courses = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     slug: text("slug").notNull(),
     title: text("title").notNull(),
+    titleBn: text("title_bn").notNull().default(""),
     subtitle: text("subtitle").notNull().default(""),
+    subtitleBn: text("subtitle_bn").notNull().default(""),
     description: text("description").notNull().default(""),
+    descriptionBn: text("description_bn").notNull().default(""),
     highlights: jsonb("highlights").$type<string[]>().notNull().default([]),
+    highlightsBn: jsonb("highlights_bn").$type<string[]>().notNull().default([]),
     coverFileId: uuid("cover_file_id").references(() => files.id, { onDelete: "set null" }),
     priceCents: integer("price_cents").notNull().default(0),
     level: text("level").notNull().default("ssc"),
@@ -64,6 +68,7 @@ export const sections = pgTable("sections", {
     .notNull()
     .references(() => courses.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
+  titleBn: text("title_bn").notNull().default(""),
   position: integer("position").notNull().default(0),
 });
 
@@ -73,7 +78,9 @@ export const lessons = pgTable("lessons", {
     .notNull()
     .references(() => sections.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
+  titleBn: text("title_bn").notNull().default(""),
   description: text("description").notNull().default(""),
+  descriptionBn: text("description_bn").notNull().default(""),
   /** YouTube video id for unlisted videos. */
   youtubeId: text("youtube_id"),
   /** Optional file attached to the lesson (PDF, DOCX, ...). */

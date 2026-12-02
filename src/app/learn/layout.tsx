@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ExternalLink } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
 import { logoutAction } from "@/lib/actions/auth";
@@ -7,13 +9,20 @@ import { getSettings } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "My courses",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("common");
+  return {
+    title: t("myCourses"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function LearnLayout({ children }: { children: React.ReactNode }) {
-  const [user, settings] = await Promise.all([requireUser(), getSettings()]);
+  const [user, settings, t] = await Promise.all([
+    requireUser(),
+    getSettings(),
+    getTranslations("common"),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -33,19 +42,19 @@ export default async function LearnLayout({ children }: { children: React.ReactN
               href="/learn"
               className="truncate text-sm font-medium text-muted transition-colors hover:text-ink"
             >
-              My courses
+              {t("myCourses")}
             </Link>
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
             <Link href="/courses" className="btn btn-ghost btn-sm hidden sm:inline-flex">
-              Browse courses
+              {t("browseCourses")}
             </Link>
             <Link
               href="/"
               target="_blank"
               className="btn btn-ghost btn-sm hidden px-2 md:inline-flex"
-              aria-label="View site"
+              aria-label={t("viewSite")}
             >
               <ExternalLink width={15} height={15} />
             </Link>
@@ -53,8 +62,8 @@ export default async function LearnLayout({ children }: { children: React.ReactN
               {user.email}
             </span>
             <form action={logoutAction}>
-              <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Signing out…">
-                Sign out
+              <SubmitButton className="btn btn-outline btn-sm" pendingLabel={t("signingOut")}>
+                {t("signOut")}
               </SubmitButton>
             </form>
           </div>

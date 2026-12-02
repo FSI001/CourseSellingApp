@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const [overview, settings] = await Promise.all([getAdminOverview(), getSettings()]);
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+    <div lang="en" className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       <aside className="border-b border-line lg:border-b-0 lg:border-r">
         <div className="flex h-16 items-center gap-2.5 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">

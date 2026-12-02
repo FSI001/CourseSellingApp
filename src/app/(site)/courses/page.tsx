@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { CourseCard } from "@/components/course-card";
 import { Search } from "@/components/icons";
 import { getPublishedCourses } from "@/lib/data";
-import { LEVELS, levelLabel } from "@/lib/format";
+import { LEVELS, levelKey } from "@/lib/format";
 
 /** The URL keeps `level` as the filter key so existing links continue to work. */
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Courses",
-  description: "Browse every course, see the full curriculum and the free preview lessons.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("courses");
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
 
 type SearchParams = Promise<{ q?: string | string[]; level?: string | string[] }>;
 
@@ -25,14 +26,18 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   const query = single(params.q).trim();
   const level = single(params.level);
 
-  const courses = await getPublishedCourses();
+  const [courses, t, levels] = await Promise.all([
+    getPublishedCourses(),
+    getTranslations("courses"),
+    getTranslations("levels"),
+  ]);
 
   const filtered = courses.filter((course) => {
     const matchesLevel = !level || course.level === level;
     if (!matchesLevel) return false;
     if (!query) return true;
-    const haystack = `${course.title} ${course.subtitle}`.toLowerCase();
-    return haystack.includes(query.toLowerCase());
+    const haystack = `${course.title} ${course.titleBn} ${course.subtitle} ${course.subtitleBn}`;
+    return haystack.toLowerCase().includes(query.toLowerCase());
   });
 
   const levelHref = (value: string) => {
@@ -46,12 +51,9 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   return (
     <div className="page py-14 sm:py-16">
       <div className="max-w-2xl">
-        <span className="eyebrow">The catalogue</span>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Courses</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-          Each course is a complete path: ordered lessons, files you keep, and free previews so you
-          can see the teaching style before you buy.
-        </p>
+        <span className="eyebrow">{t("eyebrow")}</span>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{t("intro")}</p>
       </div>
 
       <div className="mt-8 flex flex-col gap-3 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -65,8 +67,8 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
             type="search"
             name="q"
             defaultValue={query}
-            placeholder="Search courses"
-            aria-label="Search courses"
+            placeholder={t("search")}
+            aria-label={t("search")}
             className="input pl-9"
           />
           {level ? <input type="hidden" name="level" value={level} /> : null}
@@ -77,7 +79,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
             href={levelHref("")}
             className={level === "" ? "chip chip-accent" : "chip hover:text-ink"}
           >
-            All categories
+            {t("allCategories")}
           </Link>
           {LEVELS.map((value) => (
             <Link
@@ -85,7 +87,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
               href={levelHref(value)}
               className={level === value ? "chip chip-accent" : "chip hover:text-ink"}
             >
-              {levelLabel(value)}
+              {levels(levelKey(value))}
             </Link>
           ))}
         </div>
@@ -94,21 +96,17 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
       {filtered.length === 0 ? (
         <div className="card mt-10 p-10 text-center">
           <p className="text-sm text-muted">
-            {courses.length === 0
-              ? "No courses are published yet. Check back soon."
-              : "Nothing matches that search. Try a different word or category."}
+            {courses.length === 0 ? t("emptyPublished") : t("emptySearch")}
           </p>
           {courses.length > 0 ? (
             <Link href="/courses" className="btn btn-outline btn-sm mt-5">
-              Clear filters
+              {t("clearFilters")}
             </Link>
           ) : null}
         </div>
       ) : (
         <>
-          <p className="mt-6 text-xs text-faint">
-            {filtered.length} {filtered.length === 1 ? "course" : "courses"}
-          </p>
+          <p className="mt-6 text-xs text-faint">{t("count", { count: filtered.length })}</p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((course) => (
               <CourseCard key={course.id} course={course} />

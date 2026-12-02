@@ -21,7 +21,9 @@ export type CourseCard = {
   id: string;
   slug: string;
   title: string;
+  titleBn: string;
   subtitle: string;
+  subtitleBn: string;
   priceCents: number;
   level: string;
   durationMinutes: number;
@@ -54,7 +56,9 @@ function cardSelection() {
     id: courses.id,
     slug: courses.slug,
     title: courses.title,
+    titleBn: courses.titleBn,
     subtitle: courses.subtitle,
+    subtitleBn: courses.subtitleBn,
     priceCents: courses.priceCents,
     level: courses.level,
     durationMinutes: sql<number>`greatest(${courses.durationMinutes}, ${lessonMinutesSql})`,

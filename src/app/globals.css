@@ -35,6 +35,39 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Bangla: keep Inter for Latin, take Bengali glyphs from Noto Sans Bengali. */
+  html[lang="bn"] {
+    --font-sans: var(--font-inter), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Bengali matras sit above and below the baseline, so the Latin leading
+     clips them. These rules only apply while the page is in Bangla. */
+  html[lang="bn"] body {
+    line-height: 1.65;
+  }
+
+  html[lang="bn"] :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.4;
+  }
+
+  html[lang="bn"] :is(h1, h2, h3, h4, h5, h6, p, a, span, li, dt, dd, button, label, summary, input, textarea, select, option) {
+    letter-spacing: normal;
+  }
+
+  html[lang="bn"] .btn {
+    line-height: 1.5;
+  }
+
+  html[lang="bn"] .eyebrow {
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  html[lang="bn"] .chip {
+    letter-spacing: 0;
+    line-height: 1.6;
+  }
+
   ::selection {
     background: color-mix(in oklab, var(--color-accent) 30%, transparent);
   }

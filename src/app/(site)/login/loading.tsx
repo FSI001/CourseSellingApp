@@ -1,13 +1,15 @@
+import { getTranslations } from "next-intl/server";
 import { FieldSkeleton, Skeleton, SkeletonText } from "@/components/skeletons";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTranslations("loading");
   return (
     <div
       className="page flex min-h-[70vh] items-center justify-center py-16"
       aria-busy="true"
       aria-live="polite"
     >
-      <span className="sr-only">Loading sign in form…</span>
+      <span className="sr-only">{t("login")}</span>
 
       <div className="w-full max-w-sm">
         <div className="card p-7">

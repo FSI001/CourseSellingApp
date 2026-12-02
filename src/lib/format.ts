@@ -1,20 +1,37 @@
-export function formatPrice(cents: number) {
-  if (!Number.isFinite(cents) || cents <= 0) return "Free";
+function numberFormat(locale: string) {
+  return new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-US");
+}
+
+/** Plain counts (stats, progress), in the digits of the active language. */
+export function formatNumber(value: number, locale: string = "en") {
+  return numberFormat(locale).format(value);
+}
+
+/**
+ * `৳` stays in both languages. When Bangla is active the numerals are
+ * rendered with Bangla digits (৳১,৫০০).
+ */
+export function formatPrice(cents: number, locale: string = "en") {
+  if (!Number.isFinite(cents) || cents <= 0) return locale === "bn" ? "ফ্রি" : "Free";
   const amount = cents / 100;
   const digits = Number.isInteger(amount) ? 0 : 2;
-  return `৳${new Intl.NumberFormat("en-US", {
+  return `৳${new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: digits,
   }).format(amount)}`;
 }
 
-export function formatDuration(minutes: number) {
+export function formatDuration(minutes: number, locale: string = "en") {
   if (!minutes || minutes <= 0) return "—";
+  const nf = numberFormat(locale);
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  if (hours === 0) return `${rest} min`;
-  if (rest === 0) return `${hours} hr`;
-  return `${hours} hr ${rest} min`;
+  const hourUnit = locale === "bn" ? "ঘণ্টা" : "hr";
+  const minuteUnit = locale === "bn" ? "মিনিট" : "min";
+
+  if (hours === 0) return `${nf.format(rest)} ${minuteUnit}`;
+  if (rest === 0) return `${nf.format(hours)} ${hourUnit}`;
+  return `${nf.format(hours)} ${hourUnit} ${nf.format(rest)} ${minuteUnit}`;
 }
 
 export function formatDate(value: Date | string) {
@@ -41,12 +58,16 @@ export function formatCount(count: number, singular: string, plural?: string) {
   return `${count} ${count === 1 ? singular : (plural ?? `${singular}s`)}`;
 }
 
-export function formatBytes(bytes: number) {
+export function formatBytes(bytes: number, locale: string = "en") {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < 1024) return `${numberFormat(locale).format(bytes)} B`;
+  if (bytes < 1024 * 1024) return `${numberFormat(locale).format(Math.round(bytes / 1024))} KB`;
+  return `${new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-US", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(bytes / (1024 * 1024))} MB`;
 }
+
 export function slugify(input: string) {
   return input
     .toLowerCase()
@@ -91,6 +112,12 @@ export function parseYouTubeId(input: string): string | null {
 export const LEVELS = ["ssc", "hsc", "other"] as const;
 export type Level = (typeof LEVELS)[number];
 
+/** Safe key for `levels.*` translation lookups. */
+export function levelKey(level: string): Level {
+  return LEVELS.find((value) => value === level) ?? "ssc";
+}
+
+/** English label, used by the (English-only) admin panel. */
 export function levelLabel(level: string) {
   if (level === "hsc") return "HSC";
   if (level === "other") return "Other";
