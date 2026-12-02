@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, BookOpen, Clock } from "@/components/icons";
+import { ArrowRight, BookOpen, Clock, Users } from "@/components/icons";
 import { CourseCover } from "@/components/course-cover";
-import { formatDuration, formatPrice, levelKey } from "@/lib/format";
+import { formatDuration, formatNumber, formatPrice, levelKey } from "@/lib/format";
 import { localized } from "@/i18n/content";
 import type { CourseCard as CourseCardType } from "@/lib/data";
 
@@ -49,6 +49,10 @@ export async function CourseCard({ course }: { course: CourseCardType }) {
             <span className="inline-flex items-center gap-1.5">
               <Clock width={14} height={14} />
               {formatDuration(course.durationMinutes, locale)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Users width={14} height={14} />
+              {formatNumber(course.enrollmentCount, locale)}
             </span>
           </div>
           <span className="text-sm font-semibold text-ink">

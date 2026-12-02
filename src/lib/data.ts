@@ -34,6 +34,7 @@ export type CourseCard = {
   coverMime: string | null;
   lessonCount: number;
   sectionCount: number;
+  enrollmentCount: number;
 };
 
 const lessonCountSql = sql<number>`(
@@ -44,6 +45,11 @@ const lessonCountSql = sql<number>`(
 
 const sectionCountSql = sql<number>`(
   select count(*)::int from sections s where s.course_id = ${courses.id}
+)`;
+
+const enrollmentCountSql = sql<number>`(
+  select count(*)::int from enrollments e
+  where e.course_id = ${courses.id}
 )`;
 
 const lessonMinutesSql = sql<number>`(
@@ -69,6 +75,7 @@ function cardSelection() {
     coverMime: files.mimeType,
     lessonCount: lessonCountSql,
     sectionCount: sectionCountSql,
+    enrollmentCount: enrollmentCountSql,
   };
 }
 
