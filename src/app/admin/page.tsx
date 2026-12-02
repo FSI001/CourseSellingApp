@@ -37,7 +37,7 @@ export default async function AdminDashboard() {
     {
       label: "Students",
       value: overview.students,
-      hint: `${overview.enrollments} enrollments`,
+      hint: `${overview.enrollments} enrollments · ${overview.pendingRequests} pending`,
       icon: Users,
       href: "/admin/students",
     },

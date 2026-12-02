@@ -21,6 +21,7 @@ import { requireUser } from "@/lib/auth";
 import {
   getCompletedLessonIds,
   getCourseBySlug,
+  getEnrollmentRequest,
   getFileById,
   isEnrolled,
 } from "@/lib/data";
@@ -79,6 +80,8 @@ export default async function LessonPage({ params }: PageProps) {
     user.role === "admin" ? Promise.resolve(true) : isEnrolled(user.id, course.id),
     getCompletedLessonIds(user.id, course.id),
   ]);
+  const enrollmentRequest = await getEnrollmentRequest(user.id, course.id);
+  const pending = Boolean(enrollmentRequest && enrollmentRequest.status === "pending");
   const accessible = enrolled || lesson.isFree;
 
   const previous = currentIndex > 0 ? flat[currentIndex - 1] : null;
@@ -117,16 +120,25 @@ export default async function LessonPage({ params }: PageProps) {
           <h1 className="mt-5 text-xl font-semibold tracking-tight">{lessonTitle}</h1>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">{t("locked")}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href={`/contact?course=${encodeURIComponent(course.slug)}`}
-              className="btn btn-primary"
-            >
-              {t("purchaseWithPrice", { price: formatPrice(course.priceCents, locale) })}
-              <ArrowRight width={15} height={15} />
-            </Link>
-            <Link href={`/courses/${course.slug}`} className="btn btn-outline">
-              {tc("seeTheCourse")}
-            </Link>
+            {pending ? (
+              <div className="flex items-start gap-2 rounded-lg border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-200">
+                <Clock width={16} height={16} className="mt-0.5 shrink-0" />
+                {t("pending")}
+              </div>
+            ) : (
+              <>
+                <Link
+                  href={`/contact?course=${encodeURIComponent(course.slug)}&enroll=1`}
+                  className="btn btn-primary"
+                >
+                  {t("purchaseWithPrice", { price: formatPrice(course.priceCents, locale) })}
+                  <ArrowRight width={15} height={15} />
+                </Link>
+                <Link href={`/courses/${course.slug}`} className="btn btn-outline">
+                  {tc("seeTheCourse")}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -230,7 +242,7 @@ export default async function LessonPage({ params }: PageProps) {
             </section>
           ) : null}
 
-          {!enrolled ? (
+          {!enrolled && !pending ? (
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent/30 bg-accent/[0.06] p-5">
               <div>
                 <p className="text-sm font-semibold">{t("enjoy")}</p>

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, ArrowRight, Download, FileText, Play, Unlock } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Clock, Download, FileText, Play, Unlock } from "@/components/icons";
 import { Paragraphs } from "@/components/paragraphs";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { getSession } from "@/lib/auth";
-import { getCourseBySlug, getFileById } from "@/lib/data";
+import { getCourseBySlug, getEnrollmentRequest, getFileById, isEnrolled } from "@/lib/data";
 import { formatBytes, formatDuration, formatPrice } from "@/lib/format";
 import { localized } from "@/i18n/content";
 
@@ -40,6 +40,10 @@ export default async function PreviewLessonPage({ params }: PageProps) {
   ]);
   const course = await getCourseBySlug(slug, { includeUnpublished: user?.role === "admin" });
   if (!course) notFound();
+
+  const enrolled = user?.role === "admin" ? true : Boolean(user && (await isEnrolled(user.id, course.id)));
+  const enrollmentRequest = user ? await getEnrollmentRequest(user.id, course.id) : null;
+  const pending = Boolean(enrollmentRequest && enrollmentRequest.status === "pending");
 
   const lesson = course.sections.flatMap((section) => section.lessons).find((item) => item.id === lessonId);
   if (!lesson || !lesson.isFree) notFound();
@@ -134,17 +138,58 @@ export default async function PreviewLessonPage({ params }: PageProps) {
             <p className="mt-5 text-2xl font-semibold">
               {formatPrice(course.priceCents, locale)}
             </p>
-            <Link
-              href={`/contact?course=${encodeURIComponent(course.slug)}`}
-              className="btn btn-primary mt-4 w-full"
-            >
-              {tc("purchase")}
-              <ArrowRight width={15} height={15} />
-            </Link>
-            <Link href={`/courses/${course.slug}`} className="btn btn-ghost mt-2 w-full">
-              <Play width={14} height={14} />
-              {t("seeCurriculum")}
-            </Link>
+            {enrolled ? (
+              <>
+                <Link href={`/learn/${course.slug}`} className="btn btn-primary mt-4 w-full">
+                  {tc("continueLearning")}
+                  <ArrowRight width={15} height={15} />
+                </Link>
+                <Link href={`/courses/${course.slug}`} className="btn btn-ghost mt-2 w-full">
+                  <Play width={14} height={14} />
+                  {t("seeCurriculum")}
+                </Link>
+              </>
+            ) : pending ? (
+              <>
+                <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-200">
+                  <Clock width={16} height={16} className="mt-0.5 shrink-0" />
+                  <p>{t("pendingBody")}</p>
+                </div>
+                <Link href="/learn" className="btn btn-outline mt-4 w-full">
+                  {t("viewMyCourses")}
+                </Link>
+              </>
+            ) : user ? (
+              <>
+                <Link
+                  href={`/contact?course=${encodeURIComponent(course.slug)}&enroll=1`}
+                  className="btn btn-primary mt-4 w-full"
+                >
+                  {t("requestEnrollment")}
+                  <ArrowRight width={15} height={15} />
+                </Link>
+                <Link href={`/courses/${course.slug}`} className="btn btn-ghost mt-2 w-full">
+                  <Play width={14} height={14} />
+                  {t("seeCurriculum")}
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href={`/signup?next=${encodeURIComponent(
+                    `/contact?course=${encodeURIComponent(course.slug)}&enroll=1`,
+                  )}`}
+                  className="btn btn-primary mt-4 w-full"
+                >
+                  {t("createAccountToEnroll")}
+                  <ArrowRight width={15} height={15} />
+                </Link>
+                <Link href={`/courses/${course.slug}`} className="btn btn-ghost mt-2 w-full">
+                  <Play width={14} height={14} />
+                  {t("seeCurriculum")}
+                </Link>
+              </>
+            )}
           </div>
         </aside>
       </div>

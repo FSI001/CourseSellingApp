@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, ArrowRight, BookOpen, Lock } from "@/components/icons";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Clock,
+  Lock,
+} from "@/components/icons";
 import { CourseCover } from "@/components/course-cover";
 import { requireUser } from "@/lib/auth";
-import { getCourseBySlug, isEnrolled } from "@/lib/data";
+import { getCourseBySlug, getEnrollmentRequest, isEnrolled } from "@/lib/data";
 import { formatDuration, formatPrice, levelKey } from "@/lib/format";
 import { localized } from "@/i18n/content";
 
@@ -26,6 +32,8 @@ export default async function LearnCoursePage({ params }: PageProps) {
   if (!course) notFound();
 
   const enrolled = user.role === "admin" || (await isEnrolled(user.id, course.id));
+  const enrollmentRequest = await getEnrollmentRequest(user.id, course.id);
+  const pending = Boolean(enrollmentRequest && enrollmentRequest.status === "pending");
   const lessons = course.sections.flatMap((section) =>
     section.lessons.map((lesson) => ({ ...lesson, sectionTitle: section.title })),
   );
@@ -73,25 +81,34 @@ export default async function LearnCoursePage({ params }: PageProps) {
             </p>
           ) : (
             <>
-              <p className="mt-6 flex items-start gap-2 rounded-lg border border-line bg-bg px-4 py-3 text-sm text-muted">
-                <Lock width={16} height={16} className="mt-0.5 shrink-0 text-faint" />
-                {t("locked")}
-              </p>
+              {pending ? (
+                <div className="mt-6 flex items-start gap-2 rounded-lg border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-200">
+                  <Clock width={16} height={16} className="mt-0.5 shrink-0" />
+                  {t("pending")}
+                </div>
+              ) : (
+                <>
+                  <p className="mt-6 flex items-start gap-2 rounded-lg border border-line bg-bg px-4 py-3 text-sm text-muted">
+                    <Lock width={16} height={16} className="mt-0.5 shrink-0 text-faint" />
+                    {t("locked")}
+                  </p>
 
-              <div className="mt-5 flex items-baseline justify-between">
-                <p className="text-2xl font-semibold">{formatPrice(course.priceCents, locale)}</p>
-                <Link href={`/courses/${course.slug}`} className="text-xs text-accent hover:underline">
-                  {t("seeInside")}
-                </Link>
-              </div>
+                  <div className="mt-5 flex items-baseline justify-between">
+                    <p className="text-2xl font-semibold">{formatPrice(course.priceCents, locale)}</p>
+                    <Link href={`/courses/${course.slug}`} className="text-xs text-accent hover:underline">
+                      {t("seeInside")}
+                    </Link>
+                  </div>
 
-              <Link
-                href={`/contact?course=${encodeURIComponent(course.slug)}`}
-                className="btn btn-primary mt-4 w-full"
-              >
-                {tc("purchase")}
-                <ArrowRight width={15} height={15} />
-              </Link>
+                  <Link
+                    href={`/contact?course=${encodeURIComponent(course.slug)}&enroll=1`}
+                    className="btn btn-primary mt-4 w-full"
+                  >
+                    {tc("purchase")}
+                    <ArrowRight width={15} height={15} />
+                  </Link>
+                </>
+              )}
             </>
           )}
         </div>

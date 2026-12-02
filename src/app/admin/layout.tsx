@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="chip ml-auto lg:hidden">Admin</span>
         </div>
 
-        <AdminNav unread={overview.unread} />
+        <AdminNav unread={overview.unread} pending={overview.pendingRequests} />
 
         <div className="hidden px-3 pb-6 lg:block">
           <div className="mt-6 border-t border-line pt-4">

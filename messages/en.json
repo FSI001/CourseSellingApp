@@ -16,11 +16,14 @@
     "myCourses": "My courses",
     "browseCourses": "Browse courses",
     "allCourses": "All courses",
+    "createAccount": "Create account",
     "download": "Download",
     "free": "Free",
     "featured": "Featured",
     "draft": "Draft",
     "purchase": "Purchase course",
+    "requestEnrollment": "Request enrollment",
+    "createAccountToEnroll": "Create an account to enroll",
     "continueLearning": "Continue learning",
     "startCourse": "Start course",
     "continue": "Continue",
@@ -40,7 +43,8 @@
   "nav": {
     "courses": "Courses",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "signup": "Sign up"
   },
   "footer": {
     "learn": "Learn",
@@ -134,12 +138,20 @@
     "bodyWithCourse": "Send this form and I'll reply with the payment details and set up your account. No card forms, no checkout page.",
     "body": "Questions about a course, a bulk licence, or which one fits your goals? Write below and I'll answer personally.",
     "sent": "Message sent. I usually reply within one working day.",
+    "requestSent": "Your enrollment request is waiting for approval. You can follow it in My courses.",
+    "viewMyCourses": "Go to my courses",
     "keepBrowsing": "Keep browsing courses",
+    "signedInAs": "Signed in as {email}.",
+    "alreadyEnrolled": "You already have access to this course.",
+    "requestLabel": "I want to enroll in this course",
+    "requestHelp": "An admin approves each enrollment. Once approved, every lesson and file unlocks.",
+    "courseError": "Choose the course you want to enroll in.",
     "errors": {
       "name": "Please tell me your name.",
       "email": "That email address doesn't look right.",
       "message": "Please write a little more so I can help.",
-      "rate": "That's a few messages in a row. Please wait a minute and try again."
+      "rate": "That's a few messages in a row. Please wait a minute and try again.",
+      "course": "Choose the course you want to enroll in."
     },
     "name": "Your name",
     "email": "Email",
@@ -171,9 +183,31 @@
     "password": "Password",
     "submit": "Sign in",
     "pending": "Signing in…",
-    "noAccount": "No account yet?",
-    "link": "Send a message",
-    "tail": "and you'll get one after your purchase."
+    "noAccount": "New here?",
+    "link": "Create an account",
+    "tail": "to request a course."
+  },
+  "signup": {
+    "metaTitle": "Create your account",
+    "title": "Create your account",
+    "subtitle": "Sign up to request a course. An admin approves each enrollment.",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "confirm": "Confirm password",
+    "passwordHint": "At least 8 characters.",
+    "submit": "Create account",
+    "pending": "Creating account…",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "errors": {
+      "name": "Please tell me your name.",
+      "email": "That email address doesn't look right.",
+      "password": "Passwords need at least 8 characters.",
+      "match": "The two passwords don't match.",
+      "exists": "An account with that email already exists. Sign in instead.",
+      "rate": "That's a few attempts in a row. Please wait a minute and try again."
+    }
   },
   "courses": {
     "eyebrow": "The catalogue",
@@ -200,7 +234,7 @@
     "noFiles": "No files attached yet.",
     "withTheCourse": "With the course",
     "onePayment": "one payment",
-    "accessNote": "You'll be taken to the contact page. Payments are arranged personally, then your account is created.",
+    "accessNote": "Send a request from the contact page. An admin approves it, then every lesson and file unlocks.",
     "features": {
       "lessonsOfVideo": "{count, plural, one {# lesson} other {# lessons}}, {duration} of video",
       "downloadables": "{count, plural, one {# downloadable file} other {# downloadable files}}",
@@ -212,7 +246,13 @@
     "alreadyBought": "Already bought this course?",
     "haveAccess": "You have access to this course",
     "tryTitle": "Try before you buy",
-    "tryBody": "{count, plural, one {# lesson is} other {# lessons are}} open to everyone. No account needed."
+    "tryBody": "{count, plural, one {# lesson is} other {# lessons are}} open to everyone. No account needed.",
+    "requestEnrollment": "Request enrollment",
+    "createAccountToEnroll": "Create an account to enroll",
+    "pendingTitle": "Your enrollment request is pending",
+    "pendingBody": "An admin is reviewing your request. The lessons will unlock as soon as it's approved.",
+    "viewMyCourses": "Go to my courses",
+    "pendingCta": "View the request status"
   },
   "preview": {
     "freePreview": "Free preview",
@@ -234,18 +274,24 @@
     "emptyTitle": "No courses yet",
     "emptyBody": "Once a course is added to your account, it shows up here with every lesson and file unlocked.",
     "seeCourses": "See the courses",
-    "progress": "{done} of {total, plural, one {# lesson} other {# lessons}}"
+    "progress": "{done} of {total, plural, one {# lesson} other {# lessons}}",
+    "pendingTitle": "Waiting for approval",
+    "pendingBody": "These enrollment requests are with the admin. The courses unlock as soon as they're approved.",
+    "pendingBadge": "Pending approval",
+    "pendingCourse": "Awaiting approval"
   },
   "learnCourse": {
     "back": "My courses",
-    "noSubtitle": "This course isn't in your account yet. Buy it once and every lesson unlocks.",
+    "noSubtitle": "This course isn't in your account yet. Send a request and an admin approves it, then every lesson unlocks.",
     "lessonsEmpty": "The lessons for this course are still being written. Check back soon.",
     "locked": "This course isn't in your account, and none of its lessons are open previews.",
+    "pending": "Your enrollment request is waiting for approval.",
     "seeInside": "See what's inside"
   },
   "lesson": {
     "notFound": "Lesson not found",
-    "locked": "This lesson is part of the full course. Buy it once and every lesson and file unlocks.",
+    "locked": "This lesson is part of the full course. Request enrollment and an admin will approve it.",
+    "pending": "Your enrollment request is waiting for approval. The lesson unlocks once it's approved.",
     "purchaseWithPrice": "Purchase course · {price}",
     "freePreview": "Free preview",
     "completed": "Completed",
@@ -298,6 +344,7 @@
     "preview": "Loading preview lesson…",
     "contact": "Loading contact form…",
     "login": "Loading sign in form…",
+    "signup": "Loading sign up form…",
     "learn": "Loading your courses…",
     "lesson": "Loading lesson…"
   },

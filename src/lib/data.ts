@@ -5,6 +5,7 @@ import {
   contactMessages,
   courseResources,
   courses,
+  enrollmentRequests,
   enrollments,
   files,
   lessonProgress,
@@ -13,7 +14,7 @@ import {
   settings,
   users,
 } from "./db/schema";
-import type { Course, FileRow, Lesson, Section } from "./db/schema";
+import type { Course, EnrollmentRequest, FileRow, Lesson, Section } from "./db/schema";
 import { mergeSettings, type SiteSettings } from "./settings";
 import type { SessionUser } from "./auth";
 
@@ -204,6 +205,77 @@ export async function isEnrolled(userId: string, courseId: string) {
   return Boolean(await getEnrollment(userId, courseId));
 }
 
+export async function getEnrollmentRequest(userId: string, courseId: string) {
+  const db = getDb();
+  const [row] = await db
+    .select()
+    .from(enrollmentRequests)
+    .where(and(eq(enrollmentRequests.userId, userId), eq(enrollmentRequests.courseId, courseId)))
+    .limit(1);
+  return row ?? null;
+}
+
+export type EnrollmentRequestWithCourse = EnrollmentRequest & {
+  userName: string;
+  userEmail: string;
+  courseTitle: string;
+  courseSlug: string;
+};
+
+export async function getPendingEnrollmentRequests() {
+  const db = getDb();
+  return db
+    .select({
+      id: enrollmentRequests.id,
+      userId: enrollmentRequests.userId,
+      courseId: enrollmentRequests.courseId,
+      message: enrollmentRequests.message,
+      status: enrollmentRequests.status,
+      createdAt: enrollmentRequests.createdAt,
+      resolvedAt: enrollmentRequests.resolvedAt,
+      resolvedBy: enrollmentRequests.resolvedBy,
+      userName: users.name,
+      userEmail: users.email,
+      courseTitle: courses.title,
+      courseSlug: courses.slug,
+    })
+    .from(enrollmentRequests)
+    .innerJoin(users, eq(users.id, enrollmentRequests.userId))
+    .innerJoin(courses, eq(courses.id, enrollmentRequests.courseId))
+    .where(eq(enrollmentRequests.status, "pending"))
+    .orderBy(asc(enrollmentRequests.createdAt), asc(enrollmentRequests.id));
+}
+
+export async function getStudentEnrollmentRequests(userId: string) {
+  const db = getDb();
+  return db
+    .select({
+      id: enrollmentRequests.id,
+      userId: enrollmentRequests.userId,
+      courseId: enrollmentRequests.courseId,
+      message: enrollmentRequests.message,
+      status: enrollmentRequests.status,
+      createdAt: enrollmentRequests.createdAt,
+      resolvedAt: enrollmentRequests.resolvedAt,
+      resolvedBy: enrollmentRequests.resolvedBy,
+      courseTitle: courses.title,
+      courseSlug: courses.slug,
+    })
+    .from(enrollmentRequests)
+    .innerJoin(courses, eq(courses.id, enrollmentRequests.courseId))
+    .where(and(eq(enrollmentRequests.userId, userId), eq(enrollmentRequests.status, "pending")))
+    .orderBy(desc(enrollmentRequests.createdAt));
+}
+
+export async function getPendingRequestCount() {
+  const db = getDb();
+  const [row] = await db
+    .select({ value: sql<number>`count(*)::int` })
+    .from(enrollmentRequests)
+    .where(eq(enrollmentRequests.status, "pending"));
+  return row?.value ?? 0;
+}
+
 export async function getEnrolledCourses(userId: string) {
   const db = getDb();
   return db
@@ -305,6 +377,10 @@ export async function getAdminOverview() {
   const [enrollmentCount] = await db
     .select({ value: sql<number>`count(*)::int` })
     .from(enrollments);
+  const [pendingRequestCount] = await db
+    .select({ value: sql<number>`count(*)::int` })
+    .from(enrollmentRequests)
+    .where(eq(enrollmentRequests.status, "pending"));
 
   return {
     courses: courseCount?.value ?? 0,
@@ -313,6 +389,7 @@ export async function getAdminOverview() {
     students: studentCount?.value ?? 0,
     unread: unreadCount?.value ?? 0,
     enrollments: enrollmentCount?.value ?? 0,
+    pendingRequests: pendingRequestCount?.value ?? 0,
   };
 }
 

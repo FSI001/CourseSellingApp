@@ -3,15 +3,17 @@ import { AdminFlash } from "@/components/admin/flash";
 import { ConfirmSubmit } from "@/components/confirm-submit";
 import { SubmitButton } from "@/components/submit-button";
 import {
+  approveEnrollmentRequest,
   createAdmin,
   createStudent,
+  declineEnrollmentRequest,
   deleteUser,
   enrollStudent,
   removeEnrollment,
   resetStudentPassword,
 } from "@/lib/actions/admin-people";
 import { getSession } from "@/lib/auth";
-import { getAllCourses, getAllEnrollments, getAllUsers } from "@/lib/data";
+import { getAllCourses, getAllEnrollments, getAllUsers, getPendingEnrollmentRequests } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +34,8 @@ const flash: Record<string, string> = {
   deleted: "Account deleted.",
   enrolled: "Student enrolled.",
   unenrolled: "Enrollment removed.",
+  approved: "Enrollment approved.",
+  declined: "Enrollment request declined.",
 };
 
 const errors: Record<string, string> = {
@@ -42,15 +46,17 @@ const errors: Record<string, string> = {
   self: "You can't delete the account you're signed in with.",
   "last-admin": "Keep at least one admin account.",
   "admin-password": "Change another admin's password from Settings.",
+  "request-missing": "That enrollment request no longer exists.",
 };
 
 export default async function AdminStudentsPage({ searchParams }: { searchParams: SearchParams }) {
   const query = await searchParams;
-  const [me, users, enrollments, courses] = await Promise.all([
+  const [me, users, enrollments, courses, requests] = await Promise.all([
     getSession(),
     getAllUsers(),
     getAllEnrollments(),
     getAllCourses(),
+    getPendingEnrollmentRequests(),
   ]);
 
   const students = users.filter((user) => user.role === "student");
@@ -63,7 +69,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
     enrollmentsByUser.set(enrollment.userId, list);
   }
 
-  const successKey = ["created", "updated", "deleted", "enrolled", "unenrolled"].find(
+  const successKey = ["created", "updated", "deleted", "enrolled", "unenrolled", "approved", "declined"].find(
     (key) => single(query[key]) === "1",
   );
   const success = successKey ? flash[successKey] : null;
@@ -87,6 +93,50 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
 
       {success ? <AdminFlash>{success}</AdminFlash> : null}
       {error ? <AdminFlash tone="error">{error}</AdminFlash> : null}
+
+      {requests.length > 0 ? (
+        <section className="mt-6">
+          <h2 className="text-sm font-semibold">Enrollment requests</h2>
+          <p className="mt-1 text-xs text-faint">
+            {requests.length} {requests.length === 1 ? "request is" : "requests are"} waiting for
+            approval
+          </p>
+          <div className="mt-4 space-y-3">
+            {requests.map((request) => (
+              <div key={request.id} className="card p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{request.userName}</p>
+                    <p className="text-xs text-faint">
+                      {request.userEmail} · {request.courseTitle}
+                    </p>
+                    <p className="mt-1 text-[11px] text-faint">{formatDate(request.createdAt)}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <form action={approveEnrollmentRequest}>
+                      <input type="hidden" name="id" value={request.id} />
+                      <SubmitButton className="btn btn-primary btn-sm" pendingLabel="Approving…">
+                        Approve
+                      </SubmitButton>
+                    </form>
+                    <form action={declineEnrollmentRequest}>
+                      <input type="hidden" name="id" value={request.id} />
+                      <SubmitButton className="btn btn-outline btn-sm" pendingLabel="Declining…">
+                        Decline
+                      </SubmitButton>
+                    </form>
+                  </div>
+                </div>
+                {request.message ? (
+                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted">
+                    {request.message}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-3">

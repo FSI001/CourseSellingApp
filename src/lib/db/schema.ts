@@ -10,8 +10,8 @@ import {
 } from "drizzle-orm/pg-core";
 
 /**
- * Everything the platform stores. The SQL in drizzle/0000_init.sql mirrors
- * this file exactly; change both together.
+ * Everything the platform stores. The SQL in drizzle/*.sql is the source of
+ * truth per migration; change the table definitions here and add the SQL.
  */
 
 export const users = pgTable("users", {
@@ -133,8 +133,33 @@ export const lessonProgress = pgTable(
   (table) => [uniqueIndex("lesson_progress_user_lesson_key").on(table.userId, table.lessonId)],
 );
 
+export const enrollmentRequests = pgTable(
+  "enrollment_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    /** Note the student wrote with the request, copied from the contact form. */
+    message: text("message").notNull().default(""),
+    /** pending, approved or declined. */
+    status: text("status").notNull().default("pending"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    resolvedBy: uuid("resolved_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (table) => [
+    uniqueIndex("enrollment_requests_user_course_key").on(table.userId, table.courseId),
+  ],
+);
+
 export const contactMessages = pgTable("contact_messages", {
   id: uuid("id").primaryKey().defaultRandom(),
+  /** Set when the message is sent by a signed-in student. */
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
   name: text("name").notNull(),
   email: text("email").notNull(),
   courseSlug: text("course_slug"),
@@ -149,6 +174,7 @@ export const settings = pgTable("settings", {
 });
 
 export type User = typeof users.$inferSelect;
+export type EnrollmentRequest = typeof enrollmentRequests.$inferSelect;
 export type Course = typeof courses.$inferSelect;
 export type Section = typeof sections.$inferSelect;
 export type Lesson = typeof lessons.$inferSelect;

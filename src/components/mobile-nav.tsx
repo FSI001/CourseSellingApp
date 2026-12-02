@@ -65,9 +65,14 @@ export function MobileNav({ signedIn, isAdmin }: Props) {
                 {isAdmin ? t("adminPanel") : t("myCourses")}
               </Link>
             ) : (
-              <Link href="/login" onClick={close} className="btn btn-outline">
-                {t("signIn")}
-              </Link>
+              <>
+                <Link href="/login" onClick={close} className="btn btn-outline">
+                  {t("signIn")}
+                </Link>
+                <Link href="/signup" onClick={close} className="btn btn-outline">
+                  {t("createAccount")}
+                </Link>
+              </>
             )}
             <Link href="/courses" onClick={close} className="btn btn-primary">
               {t("browseCourses")}

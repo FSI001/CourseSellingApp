@@ -5,7 +5,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { enrollments, users } from "@/lib/db/schema";
+import { enrollmentRequests, enrollments, users } from "@/lib/db/schema";
 
 function field(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -94,18 +94,78 @@ export async function deleteUser(formData: FormData) {
 }
 
 export async function enrollStudent(formData: FormData) {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const userId = field(formData, "userId");
   const courseId = field(formData, "courseId");
   if (!userId || !courseId) redirect("/admin/students");
 
   const db = getDb();
-  await db
+  const [enrollment] = await db
     .insert(enrollments)
     .values({ userId, courseId })
-    .onConflictDoNothing();
+    .onConflictDoNothing()
+    .returning({ id: enrollments.id });
+  if (enrollment) {
+    await db
+      .update(enrollmentRequests)
+      .set({ status: "approved", resolvedAt: new Date(), resolvedBy: admin.id })
+      .where(
+        and(
+          eq(enrollmentRequests.userId, userId),
+          eq(enrollmentRequests.courseId, courseId),
+          eq(enrollmentRequests.status, "pending"),
+        ),
+      );
+  }
 
   redirect("/admin/students?enrolled=1");
+}
+
+export async function approveEnrollmentRequest(formData: FormData) {
+  const admin = await requireAdmin();
+  const id = field(formData, "id");
+  if (!id) redirect("/admin/students");
+
+  const db = getDb();
+  const [request] = await db
+    .select()
+    .from(enrollmentRequests)
+    .where(eq(enrollmentRequests.id, id))
+    .limit(1);
+  if (!request || request.status !== "pending") redirect("/admin/students");
+
+  await db
+    .insert(enrollments)
+    .values({ userId: request.userId, courseId: request.courseId })
+    .onConflictDoNothing();
+
+  await db
+    .update(enrollmentRequests)
+    .set({ status: "approved", resolvedAt: new Date(), resolvedBy: admin.id })
+    .where(eq(enrollmentRequests.id, id));
+
+  redirect("/admin/students?approved=1");
+}
+
+export async function declineEnrollmentRequest(formData: FormData) {
+  const admin = await requireAdmin();
+  const id = field(formData, "id");
+  if (!id) redirect("/admin/students");
+
+  const db = getDb();
+  const [request] = await db
+    .select({ id: enrollmentRequests.id })
+    .from(enrollmentRequests)
+    .where(eq(enrollmentRequests.id, id))
+    .limit(1);
+  if (!request) redirect("/admin/students");
+
+  await db
+    .update(enrollmentRequests)
+    .set({ status: "declined", resolvedAt: new Date(), resolvedBy: admin.id })
+    .where(eq(enrollmentRequests.id, id));
+
+  redirect("/admin/students?declined=1");
 }
 
 export async function removeEnrollment(formData: FormData) {

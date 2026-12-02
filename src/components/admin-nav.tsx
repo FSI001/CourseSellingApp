@@ -18,7 +18,7 @@ const items = [
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
-export function AdminNav({ unread }: { unread: number }) {
+export function AdminNav({ unread, pending = 0 }: { unread: number; pending?: number }) {
   const pathname = usePathname();
 
   return (
@@ -42,6 +42,11 @@ export function AdminNav({ unread }: { unread: number }) {
             {item.href === "/admin/messages" && unread > 0 ? (
               <span className="ml-auto rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-ink">
                 {unread}
+              </span>
+            ) : null}
+            {item.href === "/admin/students" && pending > 0 ? (
+              <span className="ml-auto rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-ink">
+                {pending}
               </span>
             ) : null}
           </Link>

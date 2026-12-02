@@ -18,7 +18,7 @@ import {
 import { CourseCover } from "@/components/course-cover";
 import { Paragraphs } from "@/components/paragraphs";
 import { getSession } from "@/lib/auth";
-import { getCourseBySlug, isEnrolled } from "@/lib/data";
+import { getCourseBySlug, getEnrollmentRequest, isEnrolled } from "@/lib/data";
 import { formatBytes, formatDuration, formatPrice, levelKey } from "@/lib/format";
 import { localized, localizedList } from "@/i18n/content";
 
@@ -57,6 +57,8 @@ export default async function CoursePage({ params }: PageProps) {
   const enrolled = user
     ? user.role === "admin" || (await isEnrolled(user.id, course.id))
     : false;
+  const enrollmentRequest = user ? await getEnrollmentRequest(user.id, course.id) : null;
+  const pending = Boolean(enrollmentRequest && enrollmentRequest.status === "pending");
 
   const title = localized(locale, course.title, course.titleBn);
   const subtitle = localized(locale, course.subtitle, course.subtitleBn);
@@ -324,13 +326,38 @@ export default async function CoursePage({ params }: PageProps) {
                   {t("haveAccess")}
                 </p>
               </>
+            ) : pending ? (
+              <>
+                <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-200">
+                  <Clock width={16} height={16} className="mt-0.5 shrink-0" />
+                  <p>{t("pendingBody")}</p>
+                </div>
+                <Link href="/learn" className="btn btn-outline mt-6 w-full">
+                  {t("viewMyCourses")}
+                </Link>
+              </>
+            ) : user ? (
+              <>
+                <Link
+                  href={`/contact?course=${encodeURIComponent(course.slug)}&enroll=1`}
+                  className="btn btn-primary mt-6 w-full"
+                >
+                  {t("requestEnrollment")}
+                  <ArrowRight width={16} height={16} />
+                </Link>
+                <p className="mt-3 text-center text-xs leading-relaxed text-faint">
+                  {t("accessNote")}
+                </p>
+              </>
             ) : (
               <>
                 <Link
-                  href={`/contact?course=${encodeURIComponent(course.slug)}`}
+                  href={`/signup?next=${encodeURIComponent(
+                    `/contact?course=${encodeURIComponent(course.slug)}&enroll=1`,
+                  )}`}
                   className="btn btn-primary mt-6 w-full"
                 >
-                  {tc("purchase")}
+                  {t("createAccountToEnroll")}
                   <ArrowRight width={16} height={16} />
                 </Link>
                 <p className="mt-3 text-center text-xs leading-relaxed text-faint">

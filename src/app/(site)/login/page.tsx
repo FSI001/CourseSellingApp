@@ -88,7 +88,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
 
           <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-faint">
             {t("noAccount")}{" "}
-            <Link href="/contact" className="text-accent hover:underline">
+            <Link href="/signup" className="text-accent hover:underline">
               {t("link")}
             </Link>{" "}
             {t("tail")}

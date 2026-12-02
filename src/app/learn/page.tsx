@@ -3,8 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, BookOpen, GraduationCap, Sparkles } from "@/components/icons";
 import { CourseCover } from "@/components/course-cover";
 import { requireUser } from "@/lib/auth";
-import { getAllCourses, getCompletedCounts, getEnrolledCourses } from "@/lib/data";
-import { formatNumber, levelKey } from "@/lib/format";
+import { getAllCourses, getCompletedCounts, getEnrolledCourses, getStudentEnrollmentRequests } from "@/lib/data";
+import { formatDate, formatNumber, levelKey } from "@/lib/format";
 import { localized } from "@/i18n/content";
 
 export const dynamic = "force-dynamic";
@@ -13,9 +13,10 @@ export default async function LearnHomePage() {
   const user = await requireUser("/learn");
   const isAdmin = user.role === "admin";
 
-  const [courses, completed, t, tc, levels, locale] = await Promise.all([
+  const [courses, completed, pending, t, tc, levels, locale] = await Promise.all([
     isAdmin ? getAllCourses() : getEnrolledCourses(user.id),
     getCompletedCounts(user.id),
+    isAdmin ? Promise.resolve([]) : getStudentEnrollmentRequests(user.id),
     getTranslations("learn"),
     getTranslations("common"),
     getTranslations("levels"),
@@ -52,6 +53,33 @@ export default async function LearnHomePage() {
             {tc("adminPanel")}
           </Link>
         </div>
+      ) : null}
+
+      {pending.length > 0 ? (
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold tracking-tight">{t("pendingTitle")}</h2>
+          <p className="mt-1.5 text-sm text-muted">{t("pendingBody")}</p>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {pending.map((request) => (
+              <Link
+                key={request.id}
+                href={`/learn/${request.courseSlug}`}
+                className="card group flex flex-col p-5 transition-colors hover:border-line-strong"
+              >
+                <span className="chip chip-accent">{t("pendingBadge")}</span>
+                <h3 className="mt-3 text-base font-semibold leading-snug">{request.courseTitle}</h3>
+                <p className="mt-1 text-xs text-faint">
+                  {t("pendingCourse")} · {formatDate(request.createdAt)}
+                </p>
+                <span className="btn btn-outline btn-sm mt-4 w-full">
+                  {t("browseCatalogue")}
+                  <ArrowRight width={14} height={14} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       {courses.length === 0 ? (

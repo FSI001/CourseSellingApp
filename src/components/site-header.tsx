@@ -64,9 +64,14 @@ export async function SiteHeader() {
               </form>
             </>
           ) : (
-            <Link href="/login" className="btn btn-ghost btn-sm whitespace-nowrap">
-              {t("signIn")}
-            </Link>
+            <>
+              <Link href="/login" className="btn btn-ghost btn-sm whitespace-nowrap">
+                {t("signIn")}
+              </Link>
+              <Link href="/signup" className="btn btn-outline btn-sm whitespace-nowrap">
+                {t("createAccount")}
+              </Link>
+            </>
           )}
           <Link href="/courses" className="btn btn-primary btn-sm whitespace-nowrap">
             {t("browseCourses")}
