@@ -38,7 +38,9 @@
     "closeMenu": "মেনু বন্ধ করুন",
     "viewSite": "সাইট দেখুন",
     "switchLanguage": "ইংরেজিতে দেখুন",
-    "switchTo": "English"
+    "switchTo": "English",
+    "themeToDark": "ডার্ক মোডে যান",
+    "themeToLight": "লাইট মোডে যান"
   },
   "nav": {
     "courses": "কোর্স",

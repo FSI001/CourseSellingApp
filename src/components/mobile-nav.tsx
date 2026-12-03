@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Menu, X } from "@/components/icons";
 import { LocaleSwitch } from "@/components/locale-switch";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type Props = {
   signedIn: boolean;
@@ -59,7 +60,8 @@ export function MobileNav({ signedIn, isAdmin }: Props) {
           <div className="absolute inset-0 bg-bg/95 backdrop-blur-2xl" onClick={close} />
 
           <div className="relative flex h-full flex-col overflow-y-auto px-6 pb-8 pt-3">
-            <div className="flex h-11 items-center justify-end">
+            <div className="flex h-11 items-center justify-end gap-1">
+              <ThemeToggle />
               <button
                 ref={closeRef}
                 type="button"

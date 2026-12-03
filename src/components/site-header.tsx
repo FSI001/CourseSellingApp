@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { LocaleSwitch } from "@/components/locale-switch";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNav } from "@/components/mobile-nav";
 import { HeaderScroll } from "@/components/header-scroll";
 import { SubmitButton } from "@/components/submit-button";
@@ -50,6 +51,7 @@ export async function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <LocaleSwitch />
           <span aria-hidden className="mx-0.5 h-4 w-px bg-line" />
           {user ? (

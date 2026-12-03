@@ -37,6 +37,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // so the server markup and the live DOM cannot match by design.
     <html lang={locale} className={bengali.variable} suppressHydrationWarning>
       <body>
+        {/* Before any paint: an explicit choice wins, otherwise the OS does. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var s=localStorage.getItem('markup-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();",
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js');",

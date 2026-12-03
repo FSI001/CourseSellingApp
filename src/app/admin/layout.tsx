@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink, LogOut } from "@/components/icons";
 import { AdminNav } from "@/components/admin-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { SubmitButton } from "@/components/submit-button";
 import { requireAdmin } from "@/lib/auth";
 import { getAdminOverview, getSettings } from "@/lib/data";
@@ -58,6 +59,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <header className="sticky top-0 z-20 hidden h-14 items-center justify-between border-b border-line bg-bg/75 px-8 backdrop-blur-xl lg:flex">
           <p className="text-[13px] font-medium text-faint">Admin panel</p>
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link href="/" target="_blank" className="btn btn-ghost btn-sm">
               <ExternalLink width={15} height={15} />
               View site

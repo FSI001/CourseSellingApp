@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ExternalLink } from "@/components/icons";
 import { LocaleSwitch } from "@/components/locale-switch";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { SubmitButton } from "@/components/submit-button";
 import { logoutAction } from "@/lib/actions/auth";
 import { requireUser } from "@/lib/auth";
@@ -48,6 +49,7 @@ export default async function LearnLayout({ children }: { children: React.ReactN
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
+            <ThemeToggle />
             <LocaleSwitch />
             <Link href="/courses" className="btn btn-ghost btn-sm hidden sm:inline-flex">
               {t("browseCourses")}

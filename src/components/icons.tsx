@@ -29,6 +29,17 @@ export const Globe = (p: IconProps) => (
     <path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z" />
   </Svg>
 );
+export const Moon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a7.6 7.6 0 1 0 10.8 10.8Z" />
+  </Svg>
+);
+export const Sun = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </Svg>
+);
 export const ArrowRight = (p: IconProps) => (
   <Svg {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />

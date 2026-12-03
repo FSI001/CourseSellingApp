@@ -34,7 +34,7 @@ export function AdminNav({ unread, pending = 0 }: { unread: number; pending?: nu
             className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
               active
                 ? "bg-accent/[0.09] text-accent"
-                : "text-muted hover:bg-black/[0.04] hover:text-ink"
+                : "text-muted hover:bg-surface-2 hover:text-ink"
             }`}
           >
             <item.icon width={16} height={16} className={active ? "text-accent" : ""} />

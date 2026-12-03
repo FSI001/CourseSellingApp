@@ -28,11 +28,11 @@ export async function CourseCard({ course }: { course: CourseCardType }) {
           coverFileId={course.coverFileId}
           className="h-full w-full object-cover"
         />
-        <span className="chip absolute left-3 top-3 bg-white/85 text-ink backdrop-blur-sm">
+        <span className="chip chip-overlay absolute left-3 top-3">
           {levels(levelKey(course.level))}
         </span>
         {course.featured ? (
-          <span className="chip chip-accent absolute right-3 top-3 bg-white/85 backdrop-blur-sm">
+          <span className="chip chip-overlay-accent absolute right-3 top-3">
             {t("featured")}
           </span>
         ) : null}

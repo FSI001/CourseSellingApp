@@ -38,7 +38,9 @@
     "closeMenu": "Close menu",
     "viewSite": "View site",
     "switchLanguage": "Switch to Bangla",
-    "switchTo": "বাংলা"
+    "switchTo": "বাংলা",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode"
   },
   "nav": {
     "courses": "Courses",
