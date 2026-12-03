@@ -29,7 +29,7 @@ export default async function LearnHomePage() {
     <div className="mx-auto w-full max-w-[1500px] px-4 py-10 sm:px-6 sm:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="eyebrow">{t("eyebrow")}</span>
+          <p className="text-[13px] font-medium text-accent">{t("eyebrow")}</p>
           <h1 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)] text-ink">
             {firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}
           </h1>
@@ -44,7 +44,7 @@ export default async function LearnHomePage() {
       </div>
 
       {isAdmin ? (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent/[0.05] px-4 py-3">
+        <div className="notice notice-accent mt-6 flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-sm text-muted">
             <Sparkles width={16} height={16} className="shrink-0 text-accent" />
             {t("adminNote")}
@@ -57,7 +57,7 @@ export default async function LearnHomePage() {
 
       {pending.length > 0 ? (
         <section className="mt-10">
-          <h2 className="display text-[23px] text-ink">{t("pendingTitle")}</h2>
+          <h2 className="display text-[clamp(1.35rem,2.4vw,1.65rem)] text-ink">{t("pendingTitle")}</h2>
           <p className="mt-1.5 text-sm text-muted">{t("pendingBody")}</p>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -68,7 +68,7 @@ export default async function LearnHomePage() {
                 className="card group flex flex-col p-5"
               >
                 <span className="chip chip-accent self-start">{t("pendingBadge")}</span>
-                <h3 className="mt-3.5 text-[15px] font-medium leading-snug text-ink">
+                <h3 className="mt-3.5 text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">
                   {request.courseTitle}
                 </h3>
                 <p className="mt-1 text-xs text-faint">
@@ -86,8 +86,8 @@ export default async function LearnHomePage() {
 
       {courses.length === 0 ? (
         <div className="card mt-10 p-12 text-center">
-          <GraduationCap width={26} height={26} className="mx-auto text-accent/60" />
-          <h2 className="mt-4 text-base font-medium text-ink">{t("emptyTitle")}</h2>
+          <GraduationCap width={26} height={26} className="mx-auto text-faint" />
+          <h2 className="mt-4 text-[17px] font-semibold tracking-[-0.01em] text-ink">{t("emptyTitle")}</h2>
           <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted">
             {t("emptyBody")}
           </p>
@@ -97,7 +97,7 @@ export default async function LearnHomePage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {courses.map((course) => {
             const total = course.lessonCount;
             const done = Math.min(completed.get(course.id) ?? 0, total);
@@ -116,19 +116,19 @@ export default async function LearnHomePage() {
                     slug={course.slug}
                     title={title}
                     coverFileId={course.coverFileId}
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                    <span className="text-[12px] text-muted">
                       {levels(levelKey(course.level))}
                     </span>
                     {!course.published ? <span className="chip">{tc("draft")}</span> : null}
                   </div>
 
-                  <h2 className="mt-2 line-clamp-2 text-[15px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
+                  <h2 className="mt-2 line-clamp-2 text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink">
                     {title}
                   </h2>
                   {subtitle ? (
@@ -140,13 +140,13 @@ export default async function LearnHomePage() {
                   <div className="mt-auto pt-5">
                     <div className="flex items-center justify-between text-[11px] text-faint">
                       <span>{t("progress", { done, total })}</span>
-                      <span className="font-semibold text-accent">
+                      <span className="font-semibold text-ink">
                         {formatNumber(percent, locale)}%
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+                    <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-surface-3">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#b8872c] to-[var(--color-accent-soft)] shadow-[0_0_10px_rgba(212,160,60,0.45)] transition-[width]"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-soft)] transition-[width]"
                         style={{ width: `${percent}%` }}
                       />
                     </div>

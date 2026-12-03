@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Menu, X } from "@/components/icons";
@@ -13,9 +13,34 @@ type Props = {
 
 export function MobileNav({ signedIn, isAdmin }: Props) {
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const nav = useTranslations("nav");
   const t = useTranslations("common");
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const links = [
+    { href: "/courses", label: nav("courses") },
+    { href: "/about", label: nav("about") },
+    { href: "/contact", label: nav("contact") },
+  ];
 
   return (
     <div className="md:hidden">
@@ -30,54 +55,61 @@ export function MobileNav({ signedIn, isAdmin }: Props) {
       </button>
 
       {open ? (
-        <div className="absolute inset-x-0 top-[4.5rem] border-b border-line bg-[#0b0a08]/95 px-5 pb-5 pt-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
-          <nav className="flex flex-col">
-            <Link
-              href="/courses"
-              onClick={close}
-              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-2"
-            >
-              {nav("courses")}
-            </Link>
-            <Link
-              href="/about"
-              onClick={close}
-              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-2"
-            >
-              {nav("about")}
-            </Link>
-            <Link
-              href="/contact"
-              onClick={close}
-              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-2"
-            >
-              {nav("contact")}
-            </Link>
-          </nav>
-          <div className="mt-3 flex flex-col gap-2 border-t border-line pt-3">
-            <LocaleSwitch variant="menu" />
-            {signedIn ? (
-              <Link
-                href={isAdmin ? "/admin" : "/learn"}
+        <div className="sheet fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true">
+          <div className="absolute inset-0 bg-bg/95 backdrop-blur-2xl" onClick={close} />
+
+          <div className="relative flex h-full flex-col overflow-y-auto px-6 pb-8 pt-3">
+            <div className="flex h-11 items-center justify-end">
+              <button
+                ref={closeRef}
+                type="button"
                 onClick={close}
-                className="btn btn-outline"
+                className="btn btn-ghost px-2"
+                aria-label={t("closeMenu")}
               >
-                {isAdmin ? t("adminPanel") : t("myCourses")}
+                <X width={22} height={22} />
+              </button>
+            </div>
+
+            <nav className="mt-8 flex flex-col">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={close}
+                  className="flex items-center justify-between border-b border-line py-4 text-[26px] font-semibold tracking-[-0.02em] text-ink"
+                >
+                  {link.label}
+                  <ArrowRight width={18} height={18} className="text-faint" />
+                </Link>
+              ))}
+            </nav>
+
+            <div className="mt-auto flex flex-col gap-2 pt-10">
+              <LocaleSwitch variant="menu" />
+              {signedIn ? (
+                <Link
+                  href={isAdmin ? "/admin" : "/learn"}
+                  onClick={close}
+                  className="btn btn-outline"
+                >
+                  {isAdmin ? t("adminPanel") : t("myCourses")}
+                </Link>
+              ) : (
+                <>
+                  <Link href="/login" onClick={close} className="btn btn-outline">
+                    {t("signIn")}
+                  </Link>
+                  <Link href="/signup" onClick={close} className="btn btn-outline">
+                    {t("createAccount")}
+                  </Link>
+                </>
+              )}
+              <Link href="/courses" onClick={close} className="btn btn-primary btn-lg">
+                {t("browseCourses")}
+                <ArrowRight width={16} height={16} />
               </Link>
-            ) : (
-              <>
-                <Link href="/login" onClick={close} className="btn btn-outline">
-                  {t("signIn")}
-                </Link>
-                <Link href="/signup" onClick={close} className="btn btn-outline">
-                  {t("createAccount")}
-                </Link>
-              </>
-            )}
-            <Link href="/courses" onClick={close} className="btn btn-primary">
-              {t("browseCourses")}
-              <ArrowRight width={16} height={16} />
-            </Link>
+            </div>
           </div>
         </div>
       ) : null}

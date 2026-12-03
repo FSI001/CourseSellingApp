@@ -37,7 +37,7 @@ export default async function AdminCoursesPage() {
       ) : (
         <div className="card mt-6 overflow-hidden">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-line font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+            <thead className="border-b border-line text-[12px] font-medium text-muted">
               <tr>
                 <th className="px-5 py-3 font-medium">Course</th>
                 <th className="hidden px-3 py-3 font-medium sm:table-cell">Lessons</th>

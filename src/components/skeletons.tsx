@@ -48,7 +48,7 @@ export function FieldSkeleton({ textarea = false }: { textarea?: boolean }) {
   return (
     <div>
       <Skeleton className="h-2.5 w-20" />
-      <Skeleton className={`mt-2 w-full rounded-lg ${textarea ? "h-24" : "h-9"}`} />
+      <Skeleton className={`mt-1.5 w-full rounded-xl ${textarea ? "h-24" : "h-[42px]"}`} />
     </div>
   );
 }

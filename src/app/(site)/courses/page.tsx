@@ -51,13 +51,15 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   return (
     <div className="page py-16 sm:py-20">
       <div className="reveal max-w-2xl">
-        <span className="eyebrow">{t("eyebrow")}</span>
-        <h1 className="display mt-4 text-[clamp(2.4rem,5vw,3.6rem)] text-ink">{t("title")}</h1>
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("intro")}</p>
+        <p className="text-[13px] font-medium text-accent">{t("eyebrow")}</p>
+        <h1 className="display mt-4 text-[clamp(2.3rem,4.6vw,3.4rem)] text-ink">{t("title")}</h1>
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+          {t("intro")}
+        </p>
       </div>
 
-      <div className="reveal mt-10 flex flex-col gap-4 rounded-2xl border border-line bg-surface/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <form action="/courses" method="get" className="relative w-full sm:max-w-sm">
+      <div className="reveal card mt-10 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <form action="/courses" method="get" className="relative w-full sm:max-w-xs">
           <Search
             width={16}
             height={16}
@@ -77,7 +79,9 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
         <div className="flex flex-wrap items-center gap-1.5">
           <Link
             href={levelHref("")}
-            className={level === "" ? "chip chip-accent" : "chip hover:text-ink"}
+            className={
+              level === "" ? "chip chip-accent" : "chip transition-colors hover:text-ink"
+            }
           >
             {t("allCategories")}
           </Link>
@@ -85,7 +89,9 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
             <Link
               key={value}
               href={levelHref(value)}
-              className={level === value ? "chip chip-accent" : "chip hover:text-ink"}
+              className={
+                level === value ? "chip chip-accent" : "chip transition-colors hover:text-ink"
+              }
             >
               {levels(levelKey(value))}
             </Link>
@@ -106,10 +112,8 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
         </div>
       ) : (
         <>
-          <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-            {t("count", { count: filtered.length })}
-          </p>
-          <div className="reveal mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mt-8 text-[13px] text-muted">{t("count", { count: filtered.length })}</p>
+          <div className="reveal mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}

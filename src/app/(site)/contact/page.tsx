@@ -62,11 +62,11 @@ export default async function ContactPage({
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div>
           <div className="reveal">
-            <span className="eyebrow">{t("eyebrow")}</span>
-            <h1 className="display mt-5 text-[clamp(2.2rem,4.6vw,3.4rem)] text-ink">
+            <p className="text-[13px] font-medium text-accent">{t("eyebrow")}</p>
+            <h1 className="display mt-4 text-[clamp(2.1rem,4.4vw,3.2rem)] text-ink">
               {preselected ? t("titleWithCourse", { course: preselectedTitle }) : t("title")}
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
               {preselected ? t("bodyWithCourse") : t("body")}
             </p>
           </div>
@@ -143,7 +143,7 @@ export default async function ContactPage({
             </div>
 
             {user ? (
-              <div className="rounded-xl border border-line bg-white/[0.025] p-4">
+              <div className="rounded-xl bg-surface-2 p-4">
                 <p className="text-xs text-faint">
                   {t("signedInAs", { email: user.email })}
                 </p>
@@ -191,10 +191,12 @@ export default async function ContactPage({
 
         <aside className="reveal space-y-4">
           <div className="card p-6">
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-accent/30 bg-accent/[0.08] text-accent">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-surface-2 text-accent">
               <Mail width={17} height={17} />
             </span>
-            <h2 className="display mt-5 text-[19px] text-ink">{t("preferEmail")}</h2>
+            <h2 className="mt-4 text-[17px] font-semibold tracking-[-0.01em] text-ink">
+              {t("preferEmail")}
+            </h2>
             <a
               href={`mailto:${settings.contactEmail}`}
               className="mt-1.5 block break-all text-sm text-accent transition-colors hover:text-accent-soft"
@@ -205,21 +207,23 @@ export default async function ContactPage({
           </div>
 
           <div className="card p-6">
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-accent/30 bg-accent/[0.08] text-accent">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-surface-2 text-accent">
               <MessageSquare width={17} height={17} />
             </span>
-            <h2 className="display mt-5 text-[19px] text-ink">{t("howBuying")}</h2>
-            <ol className="mt-3.5 space-y-3 text-xs leading-relaxed text-muted">
+            <h2 className="mt-4 text-[17px] font-semibold tracking-[-0.01em] text-ink">
+              {t("howBuying")}
+            </h2>
+            <ol className="mt-4 space-y-3 text-xs leading-relaxed text-muted">
               <li className="flex gap-2.5">
-                <span className="font-mono text-[10px] text-accent">01</span>
+                <span className="text-[13px] font-medium tabular-nums text-accent">01</span>
                 <span>{t("steps.0")}</span>
               </li>
               <li className="flex gap-2.5">
-                <span className="font-mono text-[10px] text-accent">02</span>
+                <span className="text-[13px] font-medium tabular-nums text-accent">02</span>
                 <span>{t("steps.1")}</span>
               </li>
               <li className="flex gap-2.5">
-                <span className="font-mono text-[10px] text-accent">03</span>
+                <span className="text-[13px] font-medium tabular-nums text-accent">03</span>
                 <span>{t("steps.2")}</span>
               </li>
             </ol>

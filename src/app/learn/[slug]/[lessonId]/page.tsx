@@ -96,12 +96,12 @@ export default async function LessonPage({ params }: PageProps) {
   const sectionTitle = localized(locale, lesson.sectionTitle, lesson.sectionTitleBn);
 
   const breadcrumbs = (
-    <nav className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
-      <Link href="/learn" className="transition-colors hover:text-accent">
+    <nav className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
+      <Link href="/learn" className="transition-colors hover:text-ink">
         {tc("myCourses")}
       </Link>
       <span className="text-line-strong">/</span>
-      <Link href={`/learn/${course.slug}`} className="transition-colors hover:text-accent">
+      <Link href={`/learn/${course.slug}`} className="transition-colors hover:text-ink">
         {courseTitle}
       </Link>
       <span className="text-line-strong">/</span>
@@ -114,7 +114,7 @@ export default async function LessonPage({ params }: PageProps) {
       <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6">
         {breadcrumbs}
         <div className="card mt-6 p-8 text-center sm:p-10">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-accent/30 bg-accent/[0.07] text-accent">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-surface-2 text-accent">
             <Lock width={19} height={19} />
           </span>
           <h1 className="display mt-5 text-[28px] text-ink">{lessonTitle}</h1>
@@ -173,12 +173,12 @@ export default async function LessonPage({ params }: PageProps) {
           </h1>
 
           {lesson.youtubeId ? (
-            <div className="mt-6 overflow-hidden rounded-2xl border border-line/80 shadow-[0_34px_70px_-46px_rgba(0,0,0,0.95)]">
+            <div className="mt-6 overflow-hidden rounded-[1.15rem] border border-line">
               <YouTubeEmbed id={lesson.youtubeId} title={lessonTitle} />
             </div>
           ) : file ? (
             <div className="card mt-6 flex flex-wrap items-center gap-4 p-5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-accent/30 bg-accent/[0.07] text-accent">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent">
                 <FileText width={18} height={18} />
               </span>
               <div className="min-w-0 flex-1">
@@ -206,7 +206,7 @@ export default async function LessonPage({ params }: PageProps) {
 
           {lessonDescription ? (
             <section className="mt-8">
-              <h2 className="text-sm font-medium text-ink">{t("notes")}</h2>
+              <h2 className="text-[15px] font-semibold text-ink">{t("notes")}</h2>
               <div className="mt-3">
                 <Paragraphs text={lessonDescription} />
               </div>
@@ -215,8 +215,8 @@ export default async function LessonPage({ params }: PageProps) {
 
           {course.resources.length > 0 ? (
             <section className="mt-9">
-              <h2 className="text-sm font-medium text-ink">{t("files")}</h2>
-              <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-[#0d0b09]">
+              <h2 className="text-[15px] font-semibold text-ink">{t("files")}</h2>
+              <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface-2">
                 {course.resources.map((resource) => (
                   <li
                     key={resource.id}
@@ -243,12 +243,8 @@ export default async function LessonPage({ params }: PageProps) {
           ) : null}
 
           {!enrolled && !pending ? (
-            <div className="relative mt-9 overflow-hidden rounded-xl border border-accent/25 bg-[#14110c] p-5">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-accent/15 blur-[70px]"
-              />
-              <div className="relative flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-9 rounded-xl border border-line bg-surface-2 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-medium text-ink">{t("enjoy")}</p>
                   <p className="mt-1 text-xs text-muted">
@@ -320,17 +316,17 @@ export default async function LessonPage({ params }: PageProps) {
         <aside className="min-w-0">
           <div className="card overflow-hidden lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
             <div className="border-b border-line p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              <p className="text-[12px] text-muted">
                 {t("progress")}
               </p>
               <h2 className="mt-2 text-sm font-medium leading-snug text-ink">{courseTitle}</h2>
               <div className="mt-3 flex items-center justify-between text-[11px] text-faint">
                 <span>{t("progressCount", { done: doneCount, total: flat.length })}</span>
-                <span className="font-semibold text-accent">{formatNumber(percent, locale)}%</span>
+                <span className="font-semibold text-ink">{formatNumber(percent, locale)}%</span>
               </div>
-              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-surface-3">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#b8872c] to-[var(--color-accent-soft)] shadow-[0_0_10px_rgba(212,160,60,0.45)] transition-[width]"
+                  className="h-full rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-soft)] transition-[width]"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -344,7 +340,7 @@ export default async function LessonPage({ params }: PageProps) {
 
             {sections.map((section) => (
               <div key={section.id}>
-                <p className="px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                <p className="px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-faint">
                   {String(section.sectionIndex + 1).padStart(2, "0")} ·{" "}
                   {localized(locale, section.title, section.titleBn)}
                 </p>
@@ -360,7 +356,7 @@ export default async function LessonPage({ params }: PageProps) {
                           className={`flex items-start gap-2.5 border-l-2 px-5 py-2.5 text-xs transition-colors ${
                             active
                               ? "border-accent bg-accent/[0.07] text-ink"
-                              : "border-transparent text-muted hover:bg-white/[0.03] hover:text-ink"
+                              : "border-transparent text-muted hover:bg-surface-2 hover:text-ink"
                           }`}
                         >
                           <span className="mt-0.5 shrink-0">
@@ -377,7 +373,7 @@ export default async function LessonPage({ params }: PageProps) {
                               {localized(locale, item.title, item.titleBn)}
                             </span>
                             {item.durationMinutes > 0 ? (
-                              <span className="mt-0.5 block text-[10px] text-faint">
+                              <span className="mt-0.5 block text-[11px] text-faint">
                                 {tc("minutes", { count: item.durationMinutes })}
                               </span>
                             ) : null}

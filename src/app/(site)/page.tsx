@@ -24,27 +24,6 @@ export const metadata: Metadata = {
   },
 };
 
-function StepPanel({ index }: { index: number }) {
-  return (
-    <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-line/70 bg-[#0d0b09]">
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(70% 90% at 50% 125%, rgba(212,160,60,0.2) 0%, rgba(212,160,60,0.04) 42%, transparent 72%)",
-        }}
-      />
-      <span aria-hidden className="absolute h-28 w-28 rounded-full border border-accent/25" />
-      <span aria-hidden className="absolute h-44 w-44 rounded-full border border-accent/10" />
-      <span aria-hidden className="absolute h-[13.5rem] w-[13.5rem] rounded-full border border-line/70" />
-      <span className="display relative text-[4.25rem] leading-none text-accent/85">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-    </div>
-  );
-}
-
 export default async function HomePage() {
   const [settings, featured, stats, t, tc, locale] = await Promise.all([
     getSettings(),
@@ -79,41 +58,39 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line/70">
-        <div aria-hidden className="hero-grid" />
-        <div aria-hidden className="hero-orb" />
-        <div className="page relative py-20 sm:py-28 lg:py-32">
+      <section className="border-b border-line/70">
+        <div className="page pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-32">
           <div className="hero-enter max-w-4xl">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.035] px-4 py-2 text-[13px] text-muted backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(212,160,60,0.9)]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               {localized(locale, settings.tagline, settings.taglineBn)}
             </span>
 
-            <h1 className="display mt-7 text-[clamp(2.9rem,7vw,5.6rem)] tracking-[-0.035em] text-ink">
+            <h1 className="display mt-7 text-[clamp(2.7rem,6.4vw,4.9rem)] text-ink">
               {localized(locale, settings.heroTitle, settings.heroTitleBn)}
             </h1>
 
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg">
               {localized(locale, settings.heroSubtitle, settings.heroSubtitleBn)}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link href="/courses" className="btn btn-primary btn-lg btn-breathe">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/courses" className="btn btn-primary btn-lg">
                 {tc("browseCourses")}
                 <ArrowRight width={17} height={17} />
               </Link>
-              <Link href="/contact" className="btn btn-outline btn-lg">
+              <Link href="/contact" className="btn btn-ghost btn-lg">
                 {t("ctaAsk")}
               </Link>
             </div>
 
-            <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-7 sm:grid-cols-4">
+            <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-7 border-t border-line pt-8 sm:grid-cols-4">
               {statItems.map((item) => (
                 <div key={item.label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1.5 text-[15px] font-medium text-ink">{item.value}</dd>
+                  <dd className="text-[20px] font-semibold tracking-[-0.02em] text-ink tabular-nums">
+                    {item.value}
+                  </dd>
+                  <dt className="mt-1 text-[13px] text-muted">{item.label}</dt>
                 </div>
               ))}
             </dl>
@@ -122,10 +99,10 @@ export default async function HomePage() {
       </section>
 
       <section className="page py-20 sm:py-24">
-        <div className="reveal flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <span className="eyebrow">{t("startHere")}</span>
-            <h2 className="display mt-4 text-[clamp(2rem,4vw,3.1rem)] text-ink">
+        <div className="reveal flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <p className="text-[13px] font-medium text-accent">{t("startHere")}</p>
+            <h2 className="display mt-3 text-[clamp(1.9rem,3.6vw,2.75rem)] text-ink">
               {t("featuredTitle")}
             </h2>
           </div>
@@ -136,7 +113,7 @@ export default async function HomePage() {
         </div>
 
         {featured.length === 0 ? (
-          <div className="reveal mt-10 card p-12 text-center">
+          <div className="reveal card mt-10 p-12 text-center">
             <Sparkles className="mx-auto text-accent" width={26} height={26} />
             <p className="mt-4 text-sm text-muted">{t("empty")}</p>
             <Link href="/admin" className="btn btn-outline btn-sm mt-5">
@@ -154,28 +131,29 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="relative border-y border-line/70 bg-[#0d0b09]/70">
+      <section className="border-y border-line/70 bg-surface-2/60">
         <div className="page py-20 sm:py-24">
           <div className="reveal max-w-2xl">
-            <span className="eyebrow">{t("howTitle")}</span>
-            <h2 className="display mt-4 text-[clamp(2rem,4vw,3.1rem)] text-ink">
+            <p className="text-[13px] font-medium text-accent">{t("howTitle")}</p>
+            <h2 className="display mt-3 text-[clamp(1.9rem,3.6vw,2.75rem)] text-ink">
               {t("howHeading")}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("howBody")}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted sm:text-base">
+              {t("howBody")}
+            </p>
           </div>
 
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
+          <ol className="mt-12 grid gap-5 md:grid-cols-3">
             {steps.map((step, index) => (
-              <li key={step.title} className="reveal card overflow-hidden">
-                <StepPanel index={index} />
-                <div className="p-6">
-                  <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-                    <step.icon className="h-4 w-4" />
+              <li key={step.title} className="reveal card flex flex-col p-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-[13px] font-medium tabular-nums text-accent">
                     {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="display mt-4 text-[22px] text-ink">{step.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{step.body}</p>
+                  </span>
+                  <step.icon className="text-faint" width={18} height={18} />
                 </div>
+                <h3 className="display mt-8 text-[21px] text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -185,18 +163,21 @@ export default async function HomePage() {
       <section className="page py-20 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div className="reveal">
-            <span className="eyebrow">{t("getTitle")}</span>
-            <h2 className="display mt-4 text-[clamp(2rem,4vw,3.1rem)] text-ink">
+            <p className="text-[13px] font-medium text-accent">{t("getTitle")}</p>
+            <h2 className="display mt-3 text-[clamp(1.9rem,3.6vw,2.75rem)] text-ink">
               {t("getHeading")}
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted sm:text-base">
               {t("getBody")}
             </p>
           </div>
 
-          <ul className="reveal grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          <ul className="reveal grid gap-3 sm:grid-cols-2">
             {benefits.map((item) => (
-              <li key={item.text} className="flex items-start gap-3 bg-[#100e0b] px-5 py-6">
+              <li
+                key={item.text}
+                className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4"
+              >
                 <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <span className="text-sm leading-relaxed text-muted">{item.text}</span>
               </li>
@@ -206,18 +187,10 @@ export default async function HomePage() {
       </section>
 
       <section className="page pb-8">
-        <div className="reveal relative overflow-hidden rounded-[1.5rem] border border-accent/25 bg-[#14110c] p-8 shadow-[inset_0_1px_0_rgba(255,248,230,0.08)] sm:p-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-accent/15 blur-[100px]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-96 rounded-full bg-accent/10 blur-[90px]"
-          />
-          <div className="relative flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+        <div className="reveal rounded-[1.75rem] border border-line bg-surface p-8 sm:p-14">
+          <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
             <div className="max-w-xl">
-              <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)] text-ink">
+              <h2 className="display text-[clamp(1.75rem,3.2vw,2.4rem)] text-ink">
                 {t("ctaTitle")}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">{t("ctaBody")}</p>

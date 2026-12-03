@@ -164,7 +164,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
       />
 
       <section className="mt-12 border-t border-line pt-6">
-        <h2 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-danger)]">
+        <h2 className="text-[12px] font-semibold text-[color:var(--color-danger)]">
           Danger zone
         </h2>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(210,81,111,0.28)] bg-[rgba(210,81,111,0.05)] px-5 py-4">

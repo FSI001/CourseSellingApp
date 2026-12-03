@@ -18,14 +18,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const [overview, settings] = await Promise.all([getAdminOverview(), getSettings()]);
 
   return (
-    <div lang="en" className="min-h-screen bg-bg lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
-      <aside className="border-b border-line bg-[#0d0b09]/70 lg:border-b-0 lg:border-r">
-        <div className="flex h-16 items-center gap-2.5 px-5">
+    <div lang="en" className="min-h-screen bg-bg lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside className="border-b border-line bg-surface-2/50 lg:border-b-0 lg:border-r">
+        <div className="flex h-14 items-center gap-2.5 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <span className="grid h-7 w-7 place-items-center rounded-[0.5rem] border border-accent/55 bg-accent/[0.07] text-[13px] font-semibold text-accent">
+            <span className="grid h-7 w-7 place-items-center rounded-[0.5rem] bg-ink text-[12px] font-semibold text-surface">
               {settings.siteName.trim().charAt(0).toUpperCase() || "M"}
             </span>
-            <span className="font-display text-[17px] leading-none tracking-tight">
+            <span className="text-[17px] font-semibold leading-none tracking-[-0.02em]">
               {settings.siteName}
             </span>
           </Link>
@@ -55,8 +55,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-20 hidden h-16 items-center justify-between border-b border-line bg-bg/80 px-8 backdrop-blur-md lg:flex">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Admin panel</p>
+        <header className="sticky top-0 z-20 hidden h-14 items-center justify-between border-b border-line bg-bg/75 px-8 backdrop-blur-xl lg:flex">
+          <p className="text-[13px] font-medium text-faint">Admin panel</p>
           <div className="flex items-center gap-2">
             <Link href="/" target="_blank" className="btn btn-ghost btn-sm">
               <ExternalLink width={15} height={15} />

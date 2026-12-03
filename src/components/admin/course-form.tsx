@@ -101,7 +101,7 @@ export function CourseForm({ course, uploadMode, blobAccess }: Props) {
         </div>
 
         <div className="sm:col-span-2 rounded-xl border border-line bg-surface-2/40 p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+          <p className="text-[12px] font-medium text-muted">
             Bangla (optional)
           </p>
           <p className="mt-1 text-xs text-faint">

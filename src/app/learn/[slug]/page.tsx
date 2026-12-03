@@ -64,12 +64,12 @@ export default async function LearnCoursePage({ params }: PageProps) {
 
         <div className="p-6 sm:p-8">
           <span className="chip">{levels(levelKey(course.level))}</span>
-          <h1 className="display mt-4 text-[26px] text-ink">{title}</h1>
+          <h1 className="display mt-4 text-[clamp(1.6rem,2.8vw,2rem)] text-ink">{title}</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {subtitle || t("noSubtitle")}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-faint">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-faint">
             <span className="inline-flex items-center gap-1.5">
               <BookOpen width={14} height={14} />
               {tc("lessonCount", { count: lessons.length })}
@@ -81,7 +81,7 @@ export default async function LearnCoursePage({ params }: PageProps) {
           </div>
 
           {lessons.length === 0 ? (
-            <p className="mt-6 rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-muted">
+            <p className="mt-6 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">
               {t("lessonsEmpty")}
             </p>
           ) : (
@@ -93,16 +93,16 @@ export default async function LearnCoursePage({ params }: PageProps) {
                 </div>
               ) : (
                 <>
-                  <p className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-muted">
+                  <p className="mt-6 flex items-start gap-2 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">
                     <Lock width={16} height={16} className="mt-0.5 shrink-0 text-faint" />
                     {t("locked")}
                   </p>
 
                   <div className="mt-5 flex items-baseline justify-between">
-                    <p className="display text-[30px] leading-none text-ink">
+                    <p className="display text-[28px] leading-none text-ink tabular-nums">
                       {formatPrice(course.priceCents, locale)}
                     </p>
-                    <Link href={`/courses/${course.slug}`} className="text-xs text-accent transition-colors hover:text-accent-soft">
+                    <Link href={`/courses/${course.slug}`} className="text-[13px] text-accent transition-colors hover:text-accent-soft">
                       {t("seeInside")}
                     </Link>
                   </div>

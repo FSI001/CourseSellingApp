@@ -4,7 +4,7 @@ import { Skeleton, SkeletonText } from "@/components/skeletons";
 export default async function Loading() {
   const t = await getTranslations("loading");
   return (
-    <div className="page py-10 sm:py-14" aria-busy="true" aria-live="polite">
+    <div className="page py-12 sm:py-16" aria-busy="true" aria-live="polite">
       <span className="sr-only">{t("course")}</span>
 
       <div className="flex items-center gap-2">

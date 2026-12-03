@@ -54,7 +54,7 @@ export default async function AdminDashboard() {
     <div className="mx-auto max-w-5xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-[28px] text-ink">Dashboard</h1>
+          <h1 className="display text-[26px] text-ink">Dashboard</h1>
           <p className="mt-1 text-sm text-muted">Everything about your courses in one place.</p>
         </div>
         <Link href="/admin/courses/new" className="btn btn-primary btn-sm">
@@ -71,12 +71,12 @@ export default async function AdminDashboard() {
             className="card p-5 transition-colors hover:border-line-strong"
           >
             <div className="flex items-center justify-between">
-              <stat.icon width={17} height={17} className="text-accent" />
+              <stat.icon width={17} height={17} className="text-faint" />
               <ArrowRight width={14} height={14} className="text-faint" />
             </div>
             <p className="display mt-4 text-[30px] leading-none text-ink">{stat.value}</p>
-            <p className="mt-2 text-xs text-faint">{stat.label}</p>
-            <p className="mt-1 text-[11px] text-faint/80">{stat.hint}</p>
+            <p className="mt-2 text-[13px] text-muted">{stat.label}</p>
+            <p className="mt-1 text-[12px] text-faint">{stat.hint}</p>
           </Link>
         ))}
       </div>
@@ -137,7 +137,7 @@ export default async function AdminDashboard() {
                 <li key={course.id}>
                   <Link
                     href={`/admin/courses/${course.id}`}
-                    className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-white/[0.03]"
+                    className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-surface-2"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{course.title}</p>

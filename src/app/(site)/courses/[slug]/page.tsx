@@ -86,12 +86,12 @@ export default async function CoursePage({ params }: PageProps) {
 
   return (
     <div className="page py-12 sm:py-16">
-      <nav className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
-        <Link href="/" className="transition-colors hover:text-accent">
+      <nav className="flex items-center gap-2 text-[12.5px] text-muted">
+        <Link href="/" className="transition-colors hover:text-ink">
           {tc("home")}
         </Link>
         <span className="text-line-strong">/</span>
-        <Link href="/courses" className="transition-colors hover:text-accent">
+        <Link href="/courses" className="transition-colors hover:text-ink">
           {tc("courses")}
         </Link>
         <span className="text-line-strong">/</span>
@@ -117,7 +117,7 @@ export default async function CoursePage({ params }: PageProps) {
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{subtitle}</p>
           ) : null}
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-faint">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-faint">
             <span className="inline-flex items-center gap-1.5">
               <BookOpen width={15} height={15} />
               {tc("lessonCount", { count: totalLessons })}
@@ -136,7 +136,7 @@ export default async function CoursePage({ params }: PageProps) {
             </span>
           </div>
 
-          <div className="mt-9 overflow-hidden rounded-2xl border border-line/80 shadow-[0_34px_70px_-46px_rgba(0,0,0,0.95)]">
+          <div className="mt-9 overflow-hidden rounded-[1.25rem] border border-line shadow-[0_24px_60px_-48px_rgba(23,22,20,0.6)]">
             <div className="aspect-video">
               <CourseCover
                 slug={course.slug}
@@ -149,7 +149,7 @@ export default async function CoursePage({ params }: PageProps) {
 
           {description ? (
             <section className="mt-12">
-              <h2 className="display text-[26px] text-ink">{t("aboutCourse")}</h2>
+              <h2 className="display text-[clamp(1.5rem,2.6vw,1.9rem)] text-ink">{t("aboutCourse")}</h2>
               <div className="mt-4">
                 <Paragraphs text={description} />
               </div>
@@ -158,7 +158,7 @@ export default async function CoursePage({ params }: PageProps) {
 
           {highlights.length > 0 ? (
             <section className="mt-12">
-              <h2 className="display text-[26px] text-ink">{t("whatLearn")}</h2>
+              <h2 className="display text-[clamp(1.5rem,2.6vw,1.9rem)] text-ink">{t("whatLearn")}</h2>
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-muted">
@@ -172,8 +172,8 @@ export default async function CoursePage({ params }: PageProps) {
 
           <section className="mt-12">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="display text-[26px] text-ink">{t("curriculum")}</h2>
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+              <h2 className="display text-[clamp(1.5rem,2.6vw,1.9rem)] text-ink">{t("curriculum")}</h2>
+              <p className="text-[12.5px] text-muted">
                 {t("curriculumMeta", { count: totalLessons, duration })}
               </p>
             </div>
@@ -189,9 +189,9 @@ export default async function CoursePage({ params }: PageProps) {
                   open={index === 0}
                   className="group card overflow-hidden [&_summary::-webkit-details-marker]:hidden"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.02]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-2">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="font-mono text-[10px] tracking-[0.12em] text-accent/70">
+                      <span className="text-[12px] font-medium tabular-nums text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="truncate text-sm font-medium text-ink">
@@ -250,12 +250,12 @@ export default async function CoursePage({ params }: PageProps) {
                           {canView ? (
                             <Link
                               href={href}
-                              className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-white/[0.025]"
+                              className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-surface-2"
                             >
                               {inner}
                             </Link>
                           ) : (
-                            <div className="flex items-start gap-3 px-5 py-3 opacity-70">{inner}</div>
+                            <div className="flex items-start gap-3 px-5 py-3 opacity-60">{inner}</div>
                           )}
                         </li>
                       );
@@ -267,10 +267,10 @@ export default async function CoursePage({ params }: PageProps) {
           </section>
 
           <section className="mt-12">
-            <h2 className="display text-[26px] text-ink">{t("courseFiles")}</h2>
+            <h2 className="display text-[clamp(1.5rem,2.6vw,1.9rem)] text-ink">{t("courseFiles")}</h2>
             <p className="mt-1 text-sm text-muted">{t("courseFilesBody")}</p>
 
-            <ul className="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-[#0d0b09]">
+            <ul className="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface-2">
               {course.resources.length === 0 ? (
                 <li className="px-5 py-4 text-sm text-faint">{t("noFiles")}</li>
               ) : null}
@@ -304,18 +304,14 @@ export default async function CoursePage({ params }: PageProps) {
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card relative overflow-hidden p-6">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-accent/10 blur-[70px]"
-            />
-            <div className="relative flex items-baseline justify-between gap-3">
-              <p className="display text-[34px] leading-none text-ink">
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          <div className="card p-6">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="display text-[32px] leading-none text-ink tabular-nums">
                 {formatPrice(course.priceCents, locale)}
               </p>
               {course.priceCents > 0 ? (
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                <span className="text-[12.5px] text-muted">
                   {t("onePayment")}
                 </span>
               ) : null}

@@ -38,39 +38,41 @@ export default async function AboutPage() {
   return (
     <div className="page py-16 sm:py-20">
       <div className="reveal max-w-3xl">
-        <span className="eyebrow">{t("eyebrow")}</span>
-        <h1 className="display mt-5 text-[clamp(2.4rem,5.4vw,4rem)] text-ink">
+        <p className="text-[13px] font-medium text-accent">{t("eyebrow")}</p>
+        <h1 className="display mt-4 text-[clamp(2.3rem,5vw,3.7rem)] text-ink">
           {localized(locale, settings.tagline, settings.taglineBn)}
         </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
+        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
           {t("intro", { siteName: settings.siteName })}
         </p>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{t("noUpsell")}</p>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
+          {t("noUpsell")}
+        </p>
       </div>
 
-      <dl className="reveal mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+      <dl className="reveal mt-14 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
         {statsItems.map((item) => (
-          <div key={item.label} className="bg-[#100e0b] p-6">
-            <item.icon width={18} height={18} className="text-accent" />
-            <dd className="display mt-5 text-[2.1rem] leading-none text-ink">
+          <div key={item.label}>
+            <item.icon width={18} height={18} className="text-faint" />
+            <dd className="display mt-5 text-[2.1rem] leading-none text-ink tabular-nums">
               {formatNumber(item.value, locale)}
             </dd>
-            <dt className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-              {item.label}
-            </dt>
+            <dt className="mt-2 text-[13px] text-muted">{item.label}</dt>
           </div>
         ))}
       </dl>
 
       <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
         <section className="reveal">
-          <h2 className="display text-[clamp(1.6rem,3vw,2.1rem)] text-ink">{t("howHeading")}</h2>
+          <h2 className="display text-[clamp(1.55rem,2.8vw,2rem)] text-ink">{t("howHeading")}</h2>
           <ul className="mt-7 space-y-5">
             {howItems.map((item) => (
               <li key={item.title} className="flex gap-3.5">
-                <Check width={17} height={17} className="mt-1 shrink-0 text-accent" />
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-surface-2 text-accent">
+                  <Check width={14} height={14} />
+                </span>
                 <div>
-                  <p className="text-sm font-medium text-ink">{item.title}</p>
+                  <p className="text-sm font-semibold text-ink">{item.title}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.body}</p>
                 </div>
               </li>
@@ -79,26 +81,24 @@ export default async function AboutPage() {
         </section>
 
         <section className="reveal">
-          <h2 className="display text-[clamp(1.6rem,3vw,2.1rem)] text-ink">{t("whoHeading")}</h2>
+          <h2 className="display text-[clamp(1.55rem,2.8vw,2rem)] text-ink">{t("whoHeading")}</h2>
           <p className="mt-7 text-sm leading-relaxed text-muted">{t("whoP1")}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted">{t("whoP2")}</p>
 
-          <div className="mt-8 card p-6">
-            <Download width={18} height={18} className="text-accent" />
-            <p className="mt-3.5 text-sm font-medium text-ink">{t("downloadTitle")}</p>
+          <div className="card mt-8 p-6">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-surface-2 text-accent">
+              <Download width={17} height={17} />
+            </span>
+            <p className="mt-4 text-sm font-semibold text-ink">{t("downloadTitle")}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">{t("downloadBody")}</p>
           </div>
         </section>
       </div>
 
-      <div className="reveal relative mt-16 overflow-hidden rounded-[1.5rem] border border-accent/25 bg-[#14110c] p-8 shadow-[inset_0_1px_0_rgba(255,248,230,0.08)] sm:p-12">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-accent/15 blur-[100px]"
-        />
-        <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div className="reveal mt-16 rounded-[1.75rem] border border-line bg-surface p-8 sm:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
-            <h2 className="display text-[clamp(1.7rem,3.2vw,2.3rem)] text-ink">{t("ctaTitle")}</h2>
+            <h2 className="display text-[clamp(1.6rem,3vw,2.2rem)] text-ink">{t("ctaTitle")}</h2>
             <p className="mt-2 text-sm text-muted">{t("ctaBody")}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">

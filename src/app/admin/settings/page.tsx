@@ -286,7 +286,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
           <dl className="mt-4 space-y-3">
             {environment.map((item) => (
               <div key={item.label}>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-faint">
+                <dt className="text-[12px] font-medium text-muted">
                   {item.label}
                 </dt>
                 <dd className="mt-0.5 text-sm text-muted">{item.value}</dd>

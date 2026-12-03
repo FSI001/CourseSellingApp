@@ -31,10 +31,10 @@ export function AdminNav({ unread, pending = 0 }: { unread: number; pending?: nu
           <Link
             key={item.href}
             href={item.href}
-            className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
               active
-                ? "bg-accent/[0.08] text-ink shadow-[inset_2px_0_0_var(--color-accent)]"
-                : "text-muted hover:bg-white/[0.04] hover:text-ink"
+                ? "bg-accent/[0.09] text-accent"
+                : "text-muted hover:bg-black/[0.04] hover:text-ink"
             }`}
           >
             <item.icon width={16} height={16} className={active ? "text-accent" : ""} />

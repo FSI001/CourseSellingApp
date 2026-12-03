@@ -201,7 +201,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                 </div>
 
                 <div className="mt-4 border-t border-line pt-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-faint">
+                  <p className="text-[12px] font-medium text-muted">
                     Enrolled courses
                   </p>
 
@@ -213,7 +213,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                     {studentEnrollments.map((enrollment) => (
                       <span
                         key={enrollment.id}
-                        className="inline-flex items-center gap-1 rounded-full border border-line bg-white/[0.03] py-0.5 pl-2.5 pr-1 text-[11px] text-muted"
+                        className="inline-flex items-center gap-1 rounded-full bg-surface-2 py-0.5 pl-2.5 pr-1 text-[11px] text-muted"
                       >
                         {enrollment.courseTitle}
                         <form action={removeEnrollment}>

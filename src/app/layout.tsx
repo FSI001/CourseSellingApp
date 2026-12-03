@@ -1,30 +1,14 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Inter, Noto_Sans_Bengali } from "next/font/google";
+import { Noto_Sans_Bengali } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RevealObserver } from "@/components/reveal-observer";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 /**
- * Display face for marketing headlines. It never carries body copy, and
- * Bangla headings fall back to the sans stack in globals.css.
- */
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  variable: "--font-bodoni",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-/**
- * Only used for Bangla glyphs: Inter stays first in the stack, so Latin text
- * (including the MarkUp name) keeps its existing shape and metrics.
+ * Type is the platform's own: system-ui already ships optical sizing, tracking
+ * tables and legibility tuning, so Latin text needs no webfont. Noto Sans
+ * Bengali is loaded only for the glyphs the system stack cannot guarantee.
  */
 const bengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
@@ -49,7 +33,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${bodoni.variable} ${bengali.variable}`}>
+    // The inline script below adds `js` to <html> before hydration on purpose,
+    // so the server markup and the live DOM cannot match by design.
+    <html lang={locale} className={bengali.variable} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{

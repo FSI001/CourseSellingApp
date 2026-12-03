@@ -7,8 +7,8 @@ export default async function NotFound() {
 
   return (
     <div className="page flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">404</p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+      <p className="text-[12px] font-medium text-accent">404</p>
+      <h1 className="display mt-3 text-[clamp(2rem,4vw,2.6rem)] text-ink">{t("title")}</h1>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{t("body")}</p>
       <div className="mt-8 flex gap-2">
         <Link href="/courses" className="btn btn-primary">

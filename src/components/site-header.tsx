@@ -12,7 +12,7 @@ function HeaderLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="relative whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium tracking-wide text-muted transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent/70 after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100"
+      className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
     >
       {children}
     </Link>
@@ -33,17 +33,17 @@ export async function SiteHeader() {
       className="site-header sticky top-0 z-40 border-b border-transparent"
     >
       <HeaderScroll />
-      <div className="page relative flex h-[4.5rem] items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-3">
-          <span className="grid h-8 w-8 place-items-center rounded-[0.55rem] border border-accent/55 bg-accent/[0.07] text-[13px] font-semibold text-accent shadow-[inset_0_1px_0_rgba(255,248,230,0.12)]">
+      <div className="page flex h-14 items-center justify-between gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <span className="grid h-7 w-7 place-items-center rounded-[0.5rem] bg-ink text-[12px] font-semibold text-surface">
             {settings.siteName.trim().charAt(0).toUpperCase() || "M"}
           </span>
-          <span className="font-display text-[20px] leading-none tracking-tight text-ink">
+          <span className="text-[17px] font-semibold leading-none tracking-[-0.02em] text-ink">
             {settings.siteName}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 md:flex">
           <HeaderLink href="/courses">{nav("courses")}</HeaderLink>
           <HeaderLink href="/about">{nav("about")}</HeaderLink>
           <HeaderLink href="/contact">{nav("contact")}</HeaderLink>
@@ -51,7 +51,7 @@ export async function SiteHeader() {
 
         <div className="hidden items-center gap-2 md:flex">
           <LocaleSwitch />
-          <span aria-hidden className="mx-1 h-5 w-px bg-line" />
+          <span aria-hidden className="mx-0.5 h-4 w-px bg-line" />
           {user ? (
             <>
               <Link

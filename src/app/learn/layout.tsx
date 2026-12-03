@@ -27,14 +27,14 @@ export default async function LearnLayout({ children }: { children: React.ReactN
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 w-full max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link href="/learn" className="flex shrink-0 items-center gap-2.5">
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-accent text-[13px] font-black text-accent-ink">
+              <span className="grid h-7 w-7 place-items-center rounded-[0.5rem] bg-ink text-[12px] font-semibold text-surface">
                 {settings.siteName.trim().charAt(0).toUpperCase() || "M"}
               </span>
-              <span className="hidden text-sm font-semibold tracking-tight sm:block">
+              <span className="hidden text-[15px] font-semibold tracking-[-0.02em] sm:block">
                 {settings.siteName}
               </span>
             </Link>

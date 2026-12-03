@@ -26,18 +26,22 @@ export async function CourseCard({ course }: { course: CourseCardType }) {
           slug={course.slug}
           title={title}
           coverFileId={course.coverFileId}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="h-full w-full object-cover"
         />
-        <span className="absolute left-3 top-3 chip backdrop-blur-sm">{levels(levelKey(course.level))}</span>
+        <span className="chip absolute left-3 top-3 bg-white/85 text-ink backdrop-blur-sm">
+          {levels(levelKey(course.level))}
+        </span>
         {course.featured ? (
-          <span className="absolute right-3 top-3 chip chip-accent backdrop-blur-sm">
+          <span className="chip chip-accent absolute right-3 top-3 bg-white/85 backdrop-blur-sm">
             {t("featured")}
           </span>
         ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="display text-[20px] leading-snug text-ink sm:text-[22px]">{title}</h3>
+        <h3 className="text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[20px]">
+          {title}
+        </h3>
         {subtitle ? (
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{subtitle}</p>
         ) : null}
@@ -45,19 +49,19 @@ export async function CourseCard({ course }: { course: CourseCardType }) {
         <div className="mt-auto flex items-end justify-between gap-3 pt-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-faint">
             <span className="inline-flex items-center gap-1.5">
-              <BookOpen width={14} height={14} className="text-accent/70" />
+              <BookOpen width={14} height={14} />
               {t("lessonCount", { count: course.lessonCount })}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock width={14} height={14} className="text-accent/70" />
+              <Clock width={14} height={14} />
               {formatDuration(course.durationMinutes, locale)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Users width={14} height={14} className="text-accent/70" />
+              <Users width={14} height={14} />
               {formatNumber(course.enrollmentCount, locale)}
             </span>
           </div>
-          <span className="display shrink-0 text-[17px] font-medium text-accent">
+          <span className="shrink-0 text-[16px] font-semibold tabular-nums tracking-[-0.01em] text-ink">
             {formatPrice(course.priceCents, locale)}
           </span>
         </div>
@@ -73,7 +77,7 @@ export async function CourseRow({ course }: { course: CourseCardType }) {
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="group flex items-center gap-4 rounded-xl border border-line bg-surface/60 p-3 transition-colors hover:border-accent/35"
+      className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-3 transition-colors hover:border-line-strong"
     >
       <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-line/70">
         <CourseCover
@@ -90,7 +94,7 @@ export async function CourseRow({ course }: { course: CourseCardType }) {
           {formatDuration(course.durationMinutes, locale)}
         </p>
       </div>
-      <ArrowRight className="shrink-0 text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
+      <ArrowRight className="shrink-0 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
     </Link>
   );
 }

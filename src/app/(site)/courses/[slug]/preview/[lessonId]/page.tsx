@@ -57,12 +57,12 @@ export default async function PreviewLessonPage({ params }: PageProps) {
 
   return (
     <div className="page py-12 sm:py-16">
-      <nav className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
-        <Link href="/courses" className="transition-colors hover:text-accent">
+      <nav className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
+        <Link href="/courses" className="transition-colors hover:text-ink">
           {tc("courses")}
         </Link>
         <span className="text-line-strong">/</span>
-        <Link href={`/courses/${course.slug}`} className="transition-colors hover:text-accent">
+        <Link href={`/courses/${course.slug}`} className="transition-colors hover:text-ink">
           {courseTitle}
         </Link>
         <span className="text-line-strong">/</span>
@@ -87,7 +87,7 @@ export default async function PreviewLessonPage({ params }: PageProps) {
           <h1 className="display mt-5 text-[clamp(1.9rem,4vw,2.7rem)] text-ink">{lessonTitle}</h1>
 
           {lesson.youtubeId ? (
-            <div className="mt-7 overflow-hidden rounded-2xl border border-line/80 shadow-[0_34px_70px_-46px_rgba(0,0,0,0.95)]">
+            <div className="mt-7 overflow-hidden rounded-[1.15rem] border border-line">
               <YouTubeEmbed id={lesson.youtubeId} title={lessonTitle} />
             </div>
           ) : file ? (
@@ -117,7 +117,7 @@ export default async function PreviewLessonPage({ params }: PageProps) {
               <ArrowLeft width={15} height={15} />
               {tc("backToCourse")}
             </Link>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+            <span className="text-[12.5px] text-muted">
               {t("previewOf", {
                 current: freeLessons.findIndex((item) => item.id === lesson.id) + 1,
                 total: freeLessons.length,
@@ -126,20 +126,16 @@ export default async function PreviewLessonPage({ params }: PageProps) {
           </div>
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card relative overflow-hidden p-6">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-accent/10 blur-[70px]"
-            />
-            <div className="relative">
-              <p className="eyebrow">{t("fullCourse")}</p>
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          <div className="card p-6">
+            <div>
+              <p className="text-[12px] font-medium text-accent">{t("fullCourse")}</p>
               <h2 className="display mt-3 text-[22px] text-ink">{courseTitle}</h2>
               <p className="mt-2 text-sm text-muted">
                 {tc("lessonCount", { count: totalLessons })} ·{" "}
                 {formatDuration(course.durationMinutes, locale)}
               </p>
-              <p className="display mt-5 text-[30px] leading-none text-accent">
+              <p className="display mt-4 text-[28px] leading-none text-ink tabular-nums">
                 {formatPrice(course.priceCents, locale)}
               </p>
               {enrolled ? (
