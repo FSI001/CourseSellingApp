@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   ArrowRight,
@@ -16,6 +17,12 @@ import { formatNumber } from "@/lib/format";
 import { localized } from "@/i18n/content";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  verification: {
+    google: "jjwR0VvJB5doVE0AWzcvenLLOjZ2laCBgNNtEk6eagY",
+  },
+};
 
 function StepPanel({ index }: { index: number }) {
   return (
