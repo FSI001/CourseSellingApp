@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = new URL("https://markup-azure-delta.vercel.app");
+const baseUrl = "https://markup-azure-delta.vercel.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {
