@@ -32,7 +32,7 @@ export default async function NewCoursePage({ searchParams }: { searchParams: Se
       </Link>
 
       <div className="mt-4">
-        <h1 className="text-2xl font-semibold tracking-tight">New course</h1>
+        <h1 className="display text-[28px] text-ink">New course</h1>
         <p className="mt-1 text-sm text-muted">
           Save it as a draft first. Lessons, files and the cover image can be added on the next
           screen.

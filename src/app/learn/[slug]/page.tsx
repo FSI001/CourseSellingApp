@@ -53,16 +53,18 @@ export default async function LearnCoursePage({ params }: PageProps) {
       </Link>
 
       <div className="card mt-5 overflow-hidden">
-        <CourseCover
-          slug={course.slug}
-          title={title}
-          coverFileId={course.coverFileId}
-          className="aspect-[16/9] w-full object-cover"
-        />
+        <div className="overflow-hidden border-b border-line/70">
+          <CourseCover
+            slug={course.slug}
+            title={title}
+            coverFileId={course.coverFileId}
+            className="aspect-[16/9] w-full object-cover"
+          />
+        </div>
 
-        <div className="p-6">
+        <div className="p-6 sm:p-8">
           <span className="chip">{levels(levelKey(course.level))}</span>
-          <h1 className="mt-3 text-xl font-semibold tracking-tight">{title}</h1>
+          <h1 className="display mt-4 text-[26px] text-ink">{title}</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {subtitle || t("noSubtitle")}
           </p>
@@ -72,37 +74,42 @@ export default async function LearnCoursePage({ params }: PageProps) {
               <BookOpen width={14} height={14} />
               {tc("lessonCount", { count: lessons.length })}
             </span>
-            <span>{formatDuration(totalMinutes || course.durationMinutes, locale)}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock width={14} height={14} />
+              {formatDuration(totalMinutes || course.durationMinutes, locale)}
+            </span>
           </div>
 
           {lessons.length === 0 ? (
-            <p className="mt-6 rounded-lg border border-line bg-bg px-4 py-3 text-sm text-muted">
+            <p className="mt-6 rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-muted">
               {t("lessonsEmpty")}
             </p>
           ) : (
             <>
               {pending ? (
-                <div className="mt-6 flex items-start gap-2 rounded-lg border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-200">
+                <div className="notice notice-accent mt-6">
                   <Clock width={16} height={16} className="mt-0.5 shrink-0" />
                   {t("pending")}
                 </div>
               ) : (
                 <>
-                  <p className="mt-6 flex items-start gap-2 rounded-lg border border-line bg-bg px-4 py-3 text-sm text-muted">
+                  <p className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-muted">
                     <Lock width={16} height={16} className="mt-0.5 shrink-0 text-faint" />
                     {t("locked")}
                   </p>
 
                   <div className="mt-5 flex items-baseline justify-between">
-                    <p className="text-2xl font-semibold">{formatPrice(course.priceCents, locale)}</p>
-                    <Link href={`/courses/${course.slug}`} className="text-xs text-accent hover:underline">
+                    <p className="display text-[30px] leading-none text-ink">
+                      {formatPrice(course.priceCents, locale)}
+                    </p>
+                    <Link href={`/courses/${course.slug}`} className="text-xs text-accent transition-colors hover:text-accent-soft">
                       {t("seeInside")}
                     </Link>
                   </div>
 
                   <Link
                     href={`/contact?course=${encodeURIComponent(course.slug)}&enroll=1`}
-                    className="btn btn-primary mt-4 w-full"
+                    className="btn btn-primary mt-5 w-full"
                   >
                     {tc("purchase")}
                     <ArrowRight width={15} height={15} />

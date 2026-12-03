@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { MobileNav } from "@/components/mobile-nav";
+import { HeaderScroll } from "@/components/header-scroll";
 import { SubmitButton } from "@/components/submit-button";
 import { logoutAction } from "@/lib/actions/auth";
 
@@ -11,7 +12,7 @@ function HeaderLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+      className="relative whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium tracking-wide text-muted transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent/70 after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100"
     >
       {children}
     </Link>
@@ -27,13 +28,17 @@ export async function SiteHeader() {
   ]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="page relative flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-accent text-[13px] font-black text-accent-ink">
+    <header
+      data-site-header
+      className="site-header sticky top-0 z-40 border-b border-transparent"
+    >
+      <HeaderScroll />
+      <div className="page relative flex h-[4.5rem] items-center justify-between gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-3">
+          <span className="grid h-8 w-8 place-items-center rounded-[0.55rem] border border-accent/55 bg-accent/[0.07] text-[13px] font-semibold text-accent shadow-[inset_0_1px_0_rgba(255,248,230,0.12)]">
             {settings.siteName.trim().charAt(0).toUpperCase() || "M"}
           </span>
-          <span className="text-[15px] font-semibold tracking-tight text-ink">
+          <span className="font-display text-[20px] leading-none tracking-tight text-ink">
             {settings.siteName}
           </span>
         </Link>
@@ -46,6 +51,7 @@ export async function SiteHeader() {
 
         <div className="hidden items-center gap-2 md:flex">
           <LocaleSwitch />
+          <span aria-hidden className="mx-1 h-5 w-px bg-line" />
           {user ? (
             <>
               <Link
@@ -73,7 +79,7 @@ export async function SiteHeader() {
               </Link>
             </>
           )}
-          <Link href="/courses" className="btn btn-primary btn-sm whitespace-nowrap">
+          <Link href="/courses" className="btn btn-primary btn-sm ml-1 whitespace-nowrap">
             {t("browseCourses")}
           </Link>
         </div>

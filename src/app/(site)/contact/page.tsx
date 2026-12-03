@@ -58,24 +58,26 @@ export default async function ContactPage({
     : "";
 
   return (
-    <div className="page py-14 sm:py-16">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
+    <div className="page py-16 sm:py-20">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div>
-          <span className="eyebrow">{t("eyebrow")}</span>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {preselected ? t("titleWithCourse", { course: preselectedTitle }) : t("title")}
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            {preselected ? t("bodyWithCourse") : t("body")}
-          </p>
+          <div className="reveal">
+            <span className="eyebrow">{t("eyebrow")}</span>
+            <h1 className="display mt-5 text-[clamp(2.2rem,4.6vw,3.4rem)] text-ink">
+              {preselected ? t("titleWithCourse", { course: preselectedTitle }) : t("title")}
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+              {preselected ? t("bodyWithCourse") : t("body")}
+            </p>
+          </div>
 
           {enrolled ? (
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-4 text-sm text-emerald-200">
+            <div className="notice notice-success mt-7">
               <CheckCircle width={18} height={18} className="mt-0.5 shrink-0" />
               <p>{t("alreadyEnrolled")}</p>
             </div>
           ) : sent ? (
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-4 text-sm text-emerald-200">
+            <div className="notice notice-success mt-7">
               <CheckCircle width={18} height={18} className="mt-0.5 shrink-0" />
               <p>
                 {requested ? t("requestSent") : t("sent")}{" "}
@@ -93,13 +95,9 @@ export default async function ContactPage({
             </div>
           ) : null}
 
-          {error ? (
-            <div className="mt-6 rounded-xl border border-red-900/60 bg-red-950/30 p-4 text-sm text-red-200">
-              {error}
-            </div>
-          ) : null}
+          {error ? <div className="notice notice-danger mt-7">{error}</div> : null}
 
-          <form action={submitContact} className="mt-8 space-y-5">
+          <form action={submitContact} className="reveal card mt-8 space-y-5 p-6 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="label">
@@ -145,7 +143,7 @@ export default async function ContactPage({
             </div>
 
             {user ? (
-              <div className="rounded-xl border border-line bg-surface-2 p-4">
+              <div className="rounded-xl border border-line bg-white/[0.025] p-4">
                 <p className="text-xs text-faint">
                   {t("signedInAs", { email: user.email })}
                 </p>
@@ -191,13 +189,15 @@ export default async function ContactPage({
           </form>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="reveal space-y-4">
           <div className="card p-6">
-            <Mail width={20} height={20} className="text-accent" />
-            <h2 className="mt-4 text-sm font-semibold">{t("preferEmail")}</h2>
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-accent/30 bg-accent/[0.08] text-accent">
+              <Mail width={17} height={17} />
+            </span>
+            <h2 className="display mt-5 text-[19px] text-ink">{t("preferEmail")}</h2>
             <a
               href={`mailto:${settings.contactEmail}`}
-              className="mt-1 block break-all text-sm text-accent hover:underline"
+              className="mt-1.5 block break-all text-sm text-accent transition-colors hover:text-accent-soft"
             >
               {settings.contactEmail}
             </a>
@@ -205,17 +205,22 @@ export default async function ContactPage({
           </div>
 
           <div className="card p-6">
-            <MessageSquare width={20} height={20} className="text-accent" />
-            <h2 className="mt-4 text-sm font-semibold">{t("howBuying")}</h2>
-            <ol className="mt-3 space-y-3 text-xs leading-relaxed text-muted">
-              <li>
-                <span className="text-ink">1.</span> {t("steps.0")}
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-accent/30 bg-accent/[0.08] text-accent">
+              <MessageSquare width={17} height={17} />
+            </span>
+            <h2 className="display mt-5 text-[19px] text-ink">{t("howBuying")}</h2>
+            <ol className="mt-3.5 space-y-3 text-xs leading-relaxed text-muted">
+              <li className="flex gap-2.5">
+                <span className="font-mono text-[10px] text-accent">01</span>
+                <span>{t("steps.0")}</span>
               </li>
-              <li>
-                <span className="text-ink">2.</span> {t("steps.1")}
+              <li className="flex gap-2.5">
+                <span className="font-mono text-[10px] text-accent">02</span>
+                <span>{t("steps.1")}</span>
               </li>
-              <li>
-                <span className="text-ink">3.</span> {t("steps.2")}
+              <li className="flex gap-2.5">
+                <span className="font-mono text-[10px] text-accent">03</span>
+                <span>{t("steps.2")}</span>
               </li>
             </ol>
           </div>

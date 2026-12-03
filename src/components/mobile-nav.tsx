@@ -30,26 +30,26 @@ export function MobileNav({ signedIn, isAdmin }: Props) {
       </button>
 
       {open ? (
-        <div className="absolute inset-x-0 top-16 border-b border-line bg-bg px-5 pb-5 pt-3 shadow-2xl">
+        <div className="absolute inset-x-0 top-[4.5rem] border-b border-line bg-[#0b0a08]/95 px-5 pb-5 pt-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <nav className="flex flex-col">
             <Link
               href="/courses"
               onClick={close}
-              className="rounded-lg px-2 py-2.5 text-sm text-ink hover:bg-surface-2"
+              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-2"
             >
               {nav("courses")}
             </Link>
             <Link
               href="/about"
               onClick={close}
-              className="rounded-lg px-2 py-2.5 text-sm text-ink hover:bg-surface-2"
+              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-2"
             >
               {nav("about")}
             </Link>
             <Link
               href="/contact"
               onClick={close}
-              className="rounded-lg px-2 py-2.5 text-sm text-ink hover:bg-surface-2"
+              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-2"
             >
               {nav("contact")}
             </Link>

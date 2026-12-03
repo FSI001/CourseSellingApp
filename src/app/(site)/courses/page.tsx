@@ -49,15 +49,15 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   };
 
   return (
-    <div className="page py-14 sm:py-16">
-      <div className="max-w-2xl">
+    <div className="page py-16 sm:py-20">
+      <div className="reveal max-w-2xl">
         <span className="eyebrow">{t("eyebrow")}</span>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{t("intro")}</p>
+        <h1 className="display mt-4 text-[clamp(2.4rem,5vw,3.6rem)] text-ink">{t("title")}</h1>
+        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("intro")}</p>
       </div>
 
-      <div className="mt-8 flex flex-col gap-3 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
-        <form action="/courses" method="get" className="relative w-full sm:max-w-xs">
+      <div className="reveal mt-10 flex flex-col gap-4 rounded-2xl border border-line bg-surface/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <form action="/courses" method="get" className="relative w-full sm:max-w-sm">
           <Search
             width={16}
             height={16}
@@ -94,7 +94,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
       </div>
 
       {filtered.length === 0 ? (
-        <div className="card mt-10 p-10 text-center">
+        <div className="card mt-10 p-12 text-center">
           <p className="text-sm text-muted">
             {courses.length === 0 ? t("emptyPublished") : t("emptySearch")}
           </p>
@@ -106,8 +106,10 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
         </div>
       ) : (
         <>
-          <p className="mt-6 text-xs text-faint">{t("count", { count: filtered.length })}</p>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+            {t("count", { count: filtered.length })}
+          </p>
+          <div className="reveal mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}

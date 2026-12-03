@@ -15,7 +15,7 @@ export default async function AdminCoursesPage() {
     <div className="mx-auto max-w-5xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Courses</h1>
+          <h1 className="display text-[28px] text-ink">Courses</h1>
           <p className="mt-1 text-sm text-muted">
             {courses.length} {courses.length === 1 ? "course" : "courses"} in total.
           </p>
@@ -37,13 +37,13 @@ export default async function AdminCoursesPage() {
       ) : (
         <div className="card mt-6 overflow-hidden">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-[11px] uppercase tracking-[0.1em] text-faint">
+            <thead className="border-b border-line font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
               <tr>
-                <th className="px-5 py-3 font-semibold">Course</th>
-                <th className="hidden px-3 py-3 font-semibold sm:table-cell">Lessons</th>
-                <th className="hidden px-3 py-3 font-semibold md:table-cell">Price</th>
-                <th className="px-3 py-3 font-semibold">Status</th>
-                <th className="px-5 py-3 text-right font-semibold">Actions</th>
+                <th className="px-5 py-3 font-medium">Course</th>
+                <th className="hidden px-3 py-3 font-medium sm:table-cell">Lessons</th>
+                <th className="hidden px-3 py-3 font-medium md:table-cell">Price</th>
+                <th className="px-3 py-3 font-medium">Status</th>
+                <th className="px-5 py-3 text-right font-medium">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -68,12 +68,14 @@ export default async function AdminCoursesPage() {
                   <td className="px-3 py-3.5">
                     <span
                       className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-                        course.published ? "text-emerald-400" : "text-faint"
+                        course.published ? "text-[color:var(--color-success)]" : "text-faint"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          course.published ? "bg-emerald-400" : "bg-faint"
+                          course.published
+                            ? "bg-[color:var(--color-success)] shadow-[0_0_8px_rgba(74,169,106,0.8)]"
+                            : "bg-faint"
                         }`}
                       />
                       {course.published ? "Live" : "Draft"}

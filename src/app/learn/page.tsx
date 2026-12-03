@@ -30,10 +30,10 @@ export default async function LearnHomePage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="eyebrow">{t("eyebrow")}</span>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h1 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)] text-ink">
             {firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}
           </h1>
-          <p className="mt-1.5 text-sm text-muted">
+          <p className="mt-2 text-sm text-muted">
             {courses.length === 0 ? t("subtitleEmpty") : t("subtitle")}
           </p>
         </div>
@@ -44,7 +44,7 @@ export default async function LearnHomePage() {
       </div>
 
       {isAdmin ? (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/30 bg-accent/[0.06] px-4 py-3">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent/[0.05] px-4 py-3">
           <p className="flex items-center gap-2 text-sm text-muted">
             <Sparkles width={16} height={16} className="shrink-0 text-accent" />
             {t("adminNote")}
@@ -56,8 +56,8 @@ export default async function LearnHomePage() {
       ) : null}
 
       {pending.length > 0 ? (
-        <section className="mt-8">
-          <h2 className="text-lg font-semibold tracking-tight">{t("pendingTitle")}</h2>
+        <section className="mt-10">
+          <h2 className="display text-[23px] text-ink">{t("pendingTitle")}</h2>
           <p className="mt-1.5 text-sm text-muted">{t("pendingBody")}</p>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -65,10 +65,12 @@ export default async function LearnHomePage() {
               <Link
                 key={request.id}
                 href={`/learn/${request.courseSlug}`}
-                className="card group flex flex-col p-5 transition-colors hover:border-line-strong"
+                className="card group flex flex-col p-5"
               >
-                <span className="chip chip-accent">{t("pendingBadge")}</span>
-                <h3 className="mt-3 text-base font-semibold leading-snug">{request.courseTitle}</h3>
+                <span className="chip chip-accent self-start">{t("pendingBadge")}</span>
+                <h3 className="mt-3.5 text-[15px] font-medium leading-snug text-ink">
+                  {request.courseTitle}
+                </h3>
                 <p className="mt-1 text-xs text-faint">
                   {t("pendingCourse")} · {formatDate(request.createdAt)}
                 </p>
@@ -83,9 +85,9 @@ export default async function LearnHomePage() {
       ) : null}
 
       {courses.length === 0 ? (
-        <div className="card mt-8 p-10 text-center">
-          <GraduationCap width={26} height={26} className="mx-auto text-faint" />
-          <h2 className="mt-4 text-base font-semibold">{t("emptyTitle")}</h2>
+        <div className="card mt-10 p-12 text-center">
+          <GraduationCap width={26} height={26} className="mx-auto text-accent/60" />
+          <h2 className="mt-4 text-base font-medium text-ink">{t("emptyTitle")}</h2>
           <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted">
             {t("emptyBody")}
           </p>
@@ -95,7 +97,7 @@ export default async function LearnHomePage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {courses.map((course) => {
             const total = course.lessonCount;
             const done = Math.min(completed.get(course.id) ?? 0, total);
@@ -107,24 +109,26 @@ export default async function LearnHomePage() {
               <Link
                 key={course.id}
                 href={`/learn/${course.slug}`}
-                className="card group flex flex-col overflow-hidden transition-colors hover:border-line-strong"
+                className="card group flex flex-col overflow-hidden"
               >
-                <CourseCover
-                  slug={course.slug}
-                  title={title}
-                  coverFileId={course.coverFileId}
-                  className="aspect-[16/9] w-full object-cover"
-                />
+                <div className="overflow-hidden border-b border-line/70">
+                  <CourseCover
+                    slug={course.slug}
+                    title={title}
+                    coverFileId={course.coverFileId}
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-faint">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
                       {levels(levelKey(course.level))}
                     </span>
                     {!course.published ? <span className="chip">{tc("draft")}</span> : null}
                   </div>
 
-                  <h2 className="mt-2 line-clamp-2 text-base font-semibold leading-snug transition-colors group-hover:text-accent">
+                  <h2 className="mt-2 line-clamp-2 text-[15px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
                     {title}
                   </h2>
                   {subtitle ? (
@@ -136,13 +140,13 @@ export default async function LearnHomePage() {
                   <div className="mt-auto pt-5">
                     <div className="flex items-center justify-between text-[11px] text-faint">
                       <span>{t("progress", { done, total })}</span>
-                      <span className="font-semibold text-muted">
+                      <span className="font-semibold text-accent">
                         {formatNumber(percent, locale)}%
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3">
+                    <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
                       <div
-                        className="h-full rounded-full bg-accent transition-[width]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#b8872c] to-[var(--color-accent-soft)] shadow-[0_0_10px_rgba(212,160,60,0.45)] transition-[width]"
                         style={{ width: `${percent}%` }}
                       />
                     </div>

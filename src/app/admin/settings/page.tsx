@@ -126,7 +126,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
   return (
     <div className="mx-auto max-w-4xl">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
+        <h1 className="display text-[28px] text-ink">Settings</h1>
         <p className="mt-1 text-sm text-muted">
           The words on the public site, plus your account password.
         </p>

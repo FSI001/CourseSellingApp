@@ -79,7 +79,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Students</h1>
+          <h1 className="display text-[28px] text-ink">Students</h1>
           <p className="mt-1 text-sm text-muted">
             {students.length} {students.length === 1 ? "student" : "students"} ·{" "}
             {enrollments.length} {enrollments.length === 1 ? "enrollment" : "enrollments"}
@@ -192,7 +192,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                       <input type="hidden" name="userId" value={student.id} />
                       <ConfirmSubmit
                         message={`Delete ${student.name}'s account and its progress?`}
-                        className="btn btn-ghost btn-sm px-2 text-red-300"
+                        className="btn btn-ghost btn-sm px-2 text-[color:var(--color-danger)]"
                       >
                         <X width={14} height={14} />
                       </ConfirmSubmit>
@@ -213,13 +213,13 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
                     {studentEnrollments.map((enrollment) => (
                       <span
                         key={enrollment.id}
-                        className="inline-flex items-center gap-1 rounded-full border border-line bg-surface-2 py-0.5 pl-2.5 pr-1 text-[11px] text-muted"
+                        className="inline-flex items-center gap-1 rounded-full border border-line bg-white/[0.03] py-0.5 pl-2.5 pr-1 text-[11px] text-muted"
                       >
                         {enrollment.courseTitle}
                         <form action={removeEnrollment}>
                           <input type="hidden" name="enrollmentId" value={enrollment.id} />
                           <SubmitButton
-                            className="rounded-full p-1 text-faint transition-colors hover:text-red-300"
+                            className="rounded-full p-1 text-faint transition-colors hover:text-[color:var(--color-danger)]"
                             aria-label={`Remove ${enrollment.courseTitle}`}
                             pendingLabel="Removing…"
                           >

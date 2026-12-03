@@ -83,7 +83,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
             </span>
             {course.featured ? <span className="chip">Featured</span> : null}
           </div>
-          <h1 className="mt-3 truncate text-2xl font-semibold tracking-tight">{course.title}</h1>
+          <h1 className="display mt-4 truncate text-[30px] text-ink">{course.title}</h1>
           <p className="mt-1 text-sm text-faint">
             /{course.slug} · {formatPrice(course.priceCents)}
           </p>
@@ -120,7 +120,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
         ].map((stat) => (
           <div key={stat.label} className="card px-4 py-3.5">
             <stat.icon width={15} height={15} className="text-accent" />
-            <p className="mt-2.5 truncate text-sm font-semibold">{stat.value}</p>
+            <p className="mt-2.5 truncate text-sm font-semibold text-ink">{stat.value}</p>
             <p className="text-[11px] text-faint">{stat.label}</p>
           </div>
         ))}
@@ -129,7 +129,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">Course details</h2>
+            <h2 className="display text-[24px] text-ink">Course details</h2>
             <p className="mt-1 text-sm text-muted">
               What people see on the public course page.
             </p>
@@ -164,8 +164,10 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
       />
 
       <section className="mt-12 border-t border-line pt-6">
-        <h2 className="text-sm font-semibold text-muted">Danger zone</h2>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-950 bg-red-950/10 px-5 py-4">
+        <h2 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-danger)]">
+          Danger zone
+        </h2>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(210,81,111,0.28)] bg-[rgba(210,81,111,0.05)] px-5 py-4">
           <div>
             <p className="text-sm text-ink">Delete this course</p>
             <p className="mt-0.5 text-xs text-faint">

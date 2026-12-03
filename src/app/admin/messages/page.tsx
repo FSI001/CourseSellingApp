@@ -28,7 +28,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
     <div className="mx-auto max-w-4xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Messages</h1>
+          <h1 className="display text-[28px] text-ink">Messages</h1>
           <p className="mt-1 text-sm text-muted">
             {messages.length} {messages.length === 1 ? "message" : "messages"}
             {unread > 0 ? ` · ${unread} unread` : ""}
@@ -72,7 +72,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
                   </p>
                   <a
                     href={`mailto:${message.email}`}
-                    className="mt-0.5 block truncate text-xs text-accent hover:underline"
+                    className="mt-0.5 block truncate text-xs text-accent transition-colors hover:text-accent-soft"
                   >
                     {message.email}
                   </a>
@@ -115,7 +115,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
                   <input type="hidden" name="id" value={message.id} />
                   <ConfirmSubmit
                     message={`Delete the message from ${message.name}?`}
-                    className="btn btn-ghost btn-sm px-2 text-red-300"
+                    className="btn btn-ghost btn-sm px-2 text-[color:var(--color-danger)]"
                   >
                     <X width={14} height={14} />
                   </ConfirmSubmit>

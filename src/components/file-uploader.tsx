@@ -152,7 +152,7 @@ export function FileUploader({
       )}
 
       {error ? (
-        <p className="mt-2 flex items-start gap-1.5 text-xs text-red-300">
+        <p className="mt-2 flex items-start gap-1.5 text-xs text-[#f0b6c4]">
           <ImageIcon width={13} height={13} className="mt-0.5 shrink-0" />
           {error}
         </p>
