@@ -25,7 +25,7 @@ import {
   getFileById,
   isEnrolled,
 } from "@/lib/data";
-import { formatBytes, formatDuration, formatPrice } from "@/lib/format";
+import { formatBytes, formatDuration, formatNumber, formatPrice } from "@/lib/format";
 import { localized } from "@/i18n/content";
 
 export const dynamic = "force-dynamic";
@@ -281,12 +281,6 @@ export default async function LessonPage({ params }: PageProps) {
 
             <form action={toggleLessonComplete}>
               <input type="hidden" name="lessonId" value={lesson.id} />
-              <input type="hidden" name="courseSlug" value={course.slug} />
-              <input
-                type="hidden"
-                name="lessonUrl"
-                value={`/learn/${course.slug}/${lesson.id}`}
-              />
               <SubmitButton
                 className={`btn btn-sm ${
                   completed.has(lesson.id) ? "btn-outline" : "btn-primary"
@@ -332,7 +326,7 @@ export default async function LessonPage({ params }: PageProps) {
               <h2 className="mt-2 text-sm font-medium leading-snug text-ink">{courseTitle}</h2>
               <div className="mt-3 flex items-center justify-between text-[11px] text-faint">
                 <span>{t("progressCount", { done: doneCount, total: flat.length })}</span>
-                <span className="font-semibold text-accent">{percent}%</span>
+                <span className="font-semibold text-accent">{formatNumber(percent, locale)}%</span>
               </div>
               <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
                 <div

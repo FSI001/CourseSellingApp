@@ -262,7 +262,11 @@
     "fullCourse": "Full course",
     "seeCurriculum": "See the curriculum",
     "notFound": "Lesson not found",
-    "metaTitle": "{lesson} — free preview"
+    "metaTitle": "{lesson} — free preview",
+    "pendingBody": "An admin is reviewing your request. The lessons will unlock as soon as it's approved.",
+    "requestEnrollment": "Request enrollment",
+    "createAccountToEnroll": "Create an account to enroll",
+    "viewMyCourses": "Go to my courses"
   },
   "learn": {
     "eyebrow": "My courses",

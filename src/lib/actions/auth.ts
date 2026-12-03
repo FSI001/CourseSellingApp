@@ -18,8 +18,7 @@ function text(formData: FormData, key: string) {
 function back(next: string, error: string) {
   const params = new URLSearchParams({ error });
   if (next && next.startsWith("/") && !next.startsWith("//")) params.set("next", next);
-  const query = params.toString();
-  return query ? `/signup?error=${error}&${query}` : `/signup?error=${error}`;
+  return `/signup?${params.toString()}`;
 }
 
 /**

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getPublishedCourses } from "@/lib/data";
 
-const baseUrl = "https://markup-azure-delta.vercel.app";
+const baseUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://markup-azure-delta.vercel.app"
+).replace(/\/+$/, "");
 const now = new Date();
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

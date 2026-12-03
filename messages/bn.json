@@ -262,7 +262,11 @@
     "fullCourse": "পুরো কোর্স",
     "seeCurriculum": "সিলেবাস দেখুন",
     "notFound": "পাঠ পাওয়া যায়নি",
-    "metaTitle": "{lesson} — ফ্রি প্রিভিউ"
+    "metaTitle": "{lesson} — ফ্রি প্রিভিউ",
+    "pendingBody": "এই ভর্তি অ্যাডমিনের কাছে। অনুমোদনের পর নিতে যাবেন।",
+    "requestEnrollment": "ভর্তির অনুরোধ করুন",
+    "createAccountToEnroll": "ভর্তি করতে অ্যাকাউন্ট খুলুন",
+    "viewMyCourses": "আমার কোর্সে যান"
   },
   "learn": {
     "eyebrow": "আমার কোর্স",
